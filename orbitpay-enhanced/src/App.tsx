@@ -15,7 +15,7 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen w-full bg-[#F7F9F4] dark:bg-[#0A0A0F]">
+    <div className="min-h-screen w-full bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50">
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route
