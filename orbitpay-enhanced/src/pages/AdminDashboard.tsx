@@ -50,9 +50,9 @@ export default function AdminDashboard() {
   const unreadChats = chatRooms.reduce((sum, r) => sum + r.unreadCount, 0);
 
   return (
-    <div className="min-h-screen bg-[#F0F2ED] dark:bg-[#0A0A0F]">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50">
       {/* Top Bar */}
-      <header className="fixed top-0 left-0 right-0 h-16 bg-white/80 dark:bg-[#0A0A0F]/80 backdrop-blur-xl border-b border-white/20 z-50 px-4 lg:px-6 flex items-center justify-between">
+      <header className="fixed top-0 left-0 right-0 h-16 bg-white/80 backdrop-blur-xl border-b border-emerald-200/20 z-50 px-4 lg:px-6 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -61,41 +61,41 @@ export default function AdminDashboard() {
             {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-[#0A0A0A] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center shadow-lg">
               <span className="text-white font-bold text-xs">A</span>
             </div>
-            <span className="font-semibold text-[#0A0A0A] dark:text-white hidden sm:block">OrbitPay Admin</span>
+            <span className="font-semibold text-emerald-800 hidden sm:block">OrbitPay Admin</span>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
           <div className="relative hidden md:block">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0A0A0A]/30" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-600/30" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search users, transactions..."
-              className="w-64 glass-input pl-10 pr-4 py-2 rounded-xl text-sm text-[#0A0A0A]"
+              className="w-64 glass-input pl-10 pr-4 py-2 rounded-xl text-sm text-emerald-800"
             />
           </div>
           <button className="relative w-10 h-10 rounded-xl hover:bg-black/5 flex items-center justify-center transition-colors">
-            <Bell className="w-5 h-5 text-[#0A0A0A]/60" />
+            <Bell className="w-5 h-5 text-emerald-800/60" />
             {unreadChats > 0 && (
               <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-[#FF6B6B] rounded-full text-white text-[10px] font-bold flex items-center justify-center">
                 {unreadChats}
               </span>
             )}
           </button>
-          <div className="flex items-center gap-2 pl-3 border-l border-[#0A0A0A]/10">
+          <div className="flex items-center gap-2 pl-3 border-l border-emerald-800/10">
             <img
               src={admin.avatar}
               alt={admin.fullName}
-              className="w-9 h-9 rounded-full border-2 border-[#A8E6CF]/50"
+              className="w-9 h-9 rounded-full border-2 border-emerald-300/50"
             />
             <div className="hidden lg:block">
-              <p className="text-sm font-medium text-[#0A0A0A] leading-tight">{admin.fullName}</p>
-              <p className="text-xs text-[#0A0A0A]/40 capitalize">{admin.role.replace('_', ' ')}</p>
+              <p className="text-sm font-medium text-emerald-800 leading-tight">{admin.fullName}</p>
+              <p className="text-xs text-emerald-600/40 capitalize">{admin.role.replace('_', ' ')}</p>
             </div>
           </div>
         </div>

@@ -22,11 +22,11 @@ const GlassButton = ({
   ...props
 }: GlassButtonProps) => {
   const variants = {
-    default: 'glass-button bg-white/[0.15] hover:bg-white/[0.25] text-[#0A0A0A]',
-    primary: 'bg-[#0A0A0A] hover:bg-[#1A1A1A] text-white border-transparent',
-    gradient: 'gradient-mint-lavender text-[#0A0A0A] border-transparent hover:opacity-90',
+    default: 'glass-button bg-white/[0.15] hover:bg-white/[0.25] text-emerald-800',
+    primary: 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white border-transparent shadow-lg shadow-emerald-500/25',
+    gradient: 'gradient-mint-lavender text-white border-transparent hover:opacity-90 shadow-lg',
     danger: 'bg-[#FF6B6B]/90 hover:bg-[#FF6B6B] text-white border-transparent',
-    ghost: 'bg-transparent hover:bg-white/[0.1] border-transparent text-[#0A0A0A]',
+    ghost: 'bg-transparent hover:bg-emerald-50 border-transparent text-emerald-700',
   };
 
   const sizes = {

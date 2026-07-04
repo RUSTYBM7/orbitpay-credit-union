@@ -17,7 +17,7 @@ const GlassCard = ({
   className,
   onClick,
   animate = true,
-  glowColor = 'rgba(168, 230, 207, 0.12)',
+  glowColor = 'rgba(16, 185, 129, 0.12)',
   intensity = 'medium',
   style,
 }: GlassCardProps) => {
@@ -33,7 +33,7 @@ const GlassCard = ({
     background: `rgba(255, 255, 255, ${bg})`,
     backdropFilter: `blur(${blur}px) saturate(180%)`,
     WebkitBackdropFilter: `blur(${blur}px) saturate(180%)`,
-    border: '1px solid rgba(255, 255, 255, 0.3)',
+    border: '1px solid rgba(16, 185, 129, 0.2)',
     borderRadius: '24px',
     boxShadow: `0 4px 24px ${glowColor}, inset 0 1px 0 rgba(255, 255, 255, 0.15)`,
     ...style,

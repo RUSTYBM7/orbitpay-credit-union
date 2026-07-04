@@ -89,13 +89,13 @@ export default function BillsScreen() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#0A0A0A]">Pay Bills</h1>
-          <p className="text-sm text-[#0A0A0A]/50">Manage your recurring payments</p>
+          <h1 className="text-2xl font-bold text-emerald-800">Pay Bills</h1>
+          <p className="text-sm text-emerald-800/50">Manage your recurring payments</p>
         </div>
         <motion.button
           whileTap={{ scale: 0.95 }}
           onClick={() => setShowPayModal(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-[#0A0A0A] text-white rounded-full text-sm font-medium"
+          className="flex items-center gap-2 px-4 py-2 bg-emerald-800 text-white rounded-full text-sm font-medium"
         >
           <Plus className="w-4 h-4" />
           Pay Bill
@@ -132,7 +132,7 @@ export default function BillsScreen() {
                 currentInsightData.color === 'emerald' ? 'text-emerald-500' :
                 'text-cyan-500'
               }`} />
-              <p className="text-sm text-[#0A0A0A]/80 flex-1">
+              <p className="text-sm text-emerald-800/80 flex-1">
                 {aiTypingText}
                 <motion.span
                   animate={{ opacity: [1, 0, 1] }}
@@ -163,10 +163,10 @@ export default function BillsScreen() {
               <AlertCircle className="w-5 h-5 text-amber-600" />
             </motion.div>
             <div className="flex-1">
-              <p className="text-sm font-medium text-[#0A0A0A]">
+              <p className="text-sm font-medium text-emerald-800">
                 {upcomingBills.length} bill{upcomingBills.length > 1 ? 's' : ''} due soon
               </p>
-              <p className="text-xs text-[#0A0A0A]/50">
+              <p className="text-xs text-emerald-800/50">
                 Total: {formatCurrency(upcomingBills.reduce((sum, b) => sum + b.amount, 0))}
               </p>
             </div>
@@ -182,7 +182,7 @@ export default function BillsScreen() {
 
       {/* Quick Pay Categories */}
       <div>
-        <h3 className="font-medium text-[#0A0A0A] mb-3">Quick Pay</h3>
+        <h3 className="font-medium text-emerald-800 mb-3">Quick Pay</h3>
         <div className="grid grid-cols-3 gap-3">
           {billerCategories.slice(0, 6).map((category, index) => (
             <motion.button
@@ -195,9 +195,9 @@ export default function BillsScreen() {
               className="flex flex-col items-center p-4 bg-white rounded-2xl border border-[#0A0A0A]/5 card-hover"
             >
               <div className={`w-12 h-12 rounded-xl ${category.color} flex items-center justify-center mb-2`}>
-                <category.icon className="w-6 h-6 text-[#0A0A0A]" />
+                <category.icon className="w-6 h-6 text-emerald-800" />
               </div>
-              <span className="text-xs font-medium text-[#0A0A0A]">{category.name}</span>
+              <span className="text-xs font-medium text-emerald-800">{category.name}</span>
             </motion.button>
           ))}
         </div>
@@ -205,7 +205,7 @@ export default function BillsScreen() {
 
       {/* Recent Bills */}
       <div>
-        <h3 className="font-medium text-[#0A0A0A] mb-3">Recent Bills</h3>
+        <h3 className="font-medium text-emerald-800 mb-3">Recent Bills</h3>
         <div className="space-y-3">
           <AnimatePresence mode="popLayout">
             {userBills.length > 0 ? (
@@ -219,12 +219,12 @@ export default function BillsScreen() {
                 >
                   <GlassCard className="p-4">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-[#F7F9F4] flex items-center justify-center">
-                        <Receipt className="w-6 h-6 text-[#0A0A0A]/60" />
+                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 flex items-center justify-center">
+                        <Receipt className="w-6 h-6 text-emerald-800/60" />
                       </div>
                       <div className="flex-1">
-                        <h4 className="font-medium text-[#0A0A0A]">{bill.billerName}</h4>
-                        <p className="text-xs text-[#0A0A0A]/50">
+                        <h4 className="font-medium text-emerald-800">{bill.billerName}</h4>
+                        <p className="text-xs text-emerald-800/50">
                           Account: {bill.accountNumber}
                         </p>
                         {bill.dueDate && (
@@ -233,7 +233,7 @@ export default function BillsScreen() {
                             animate={{ opacity: 1 }}
                             className="flex items-center gap-1 mt-1"
                           >
-                            <Calendar className="w-3 h-3 text-[#0A0A0A]/40" />
+                            <Calendar className="w-3 h-3 text-emerald-800/40" />
                             <span className={`text-xs ${
                               Math.ceil((new Date(bill.dueDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24)) <= 3
                                 ? 'text-rose-500 font-medium'
@@ -245,7 +245,7 @@ export default function BillsScreen() {
                         )}
                       </div>
                       <div className="text-right">
-                        <p className="text-lg font-bold text-[#0A0A0A]">
+                        <p className="text-lg font-bold text-emerald-800">
                           {formatCurrency(bill.amount)}
                         </p>
                         {getStatusBadge(bill.status)}
@@ -255,7 +255,7 @@ export default function BillsScreen() {
                       <motion.button
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
-                        className="w-full mt-3 py-2 bg-[#0A0A0A] text-white rounded-xl font-medium"
+                        className="w-full mt-3 py-2 bg-emerald-800 text-white rounded-xl font-medium"
                       >
                         Pay Now
                       </motion.button>
@@ -269,8 +269,8 @@ export default function BillsScreen() {
                 animate={{ opacity: 1 }}
                 className="text-center py-12"
               >
-                <Receipt className="w-16 h-16 mx-auto text-[#0A0A0A]/20 mb-4" />
-                <p className="text-[#0A0A0A]/50">No recent bills</p>
+                <Receipt className="w-16 h-16 mx-auto text-emerald-800/20 mb-4" />
+                <p className="text-emerald-800/50">No recent bills</p>
                 <GlassButton className="mt-4" onClick={() => setShowPayModal(true)}>
                   <Plus className="w-4 h-4 mr-2" />
                   Pay Your First Bill
@@ -299,12 +299,12 @@ export default function BillsScreen() {
               className="w-full bg-white rounded-t-3xl p-5 max-h-[85vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="w-12 h-1 bg-[#0A0A0A]/20 rounded-full mx-auto mb-4" />
-              <h2 className="text-xl font-bold text-[#0A0A0A] mb-6">Pay a Bill</h2>
+              <div className="w-12 h-1 bg-emerald-800/20 rounded-full mx-auto mb-4" />
+              <h2 className="text-xl font-bold text-emerald-800 mb-6">Pay a Bill</h2>
 
               {/* Biller Selection */}
               <div className="mb-6">
-                <label className="block text-sm font-medium text-[#0A0A0A] mb-2">Select Biller</label>
+                <label className="block text-sm font-medium text-emerald-800 mb-2">Select Biller</label>
                 <div className="grid grid-cols-3 gap-2">
                   {billerCategories.map((category) => (
                     <motion.button
@@ -318,9 +318,9 @@ export default function BillsScreen() {
                       }`}
                     >
                       <category.icon className={`w-6 h-6 mx-auto mb-1 ${
-                        selectedBiller === category.id ? 'text-[#2ECC71]' : 'text-[#0A0A0A]/40'
+                        selectedBiller === category.id ? 'text-[#2ECC71]' : 'text-emerald-800/40'
                       }`} />
-                      <span className="text-xs text-[#0A0A0A]">{category.name}</span>
+                      <span className="text-xs text-emerald-800">{category.name}</span>
                     </motion.button>
                   ))}
                 </div>
@@ -344,19 +344,19 @@ export default function BillsScreen() {
               </div>
 
               {/* Payment Summary */}
-              <div className="mt-6 p-4 bg-[#F7F9F4] rounded-xl">
+              <div className="mt-6 p-4 bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 rounded-xl">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm text-[#0A0A0A]/60">Bill Amount</span>
-                  <span className="text-sm text-[#0A0A0A]">$0.00</span>
+                  <span className="text-sm text-emerald-800/60">Bill Amount</span>
+                  <span className="text-sm text-emerald-800">$0.00</span>
                 </div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm text-[#0A0A0A]/60">Processing Fee</span>
-                  <span className="text-sm text-[#0A0A0A]">$0.00</span>
+                  <span className="text-sm text-emerald-800/60">Processing Fee</span>
+                  <span className="text-sm text-emerald-800">$0.00</span>
                 </div>
                 <div className="border-t border-[#0A0A0A]/10 pt-2 mt-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-medium text-[#0A0A0A]">Total</span>
-                    <span className="text-lg font-bold text-[#0A0A0A]">$0.00</span>
+                    <span className="font-medium text-emerald-800">Total</span>
+                    <span className="text-lg font-bold text-emerald-800">$0.00</span>
                   </div>
                 </div>
               </div>

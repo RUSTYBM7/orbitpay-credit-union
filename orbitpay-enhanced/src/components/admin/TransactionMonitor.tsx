@@ -41,12 +41,12 @@ export default function TransactionMonitor({ searchQuery: propSearchQuery }: Tra
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-[#0A0A0A]">Transaction Monitor</h1>
-          <p className="text-sm text-[#0A0A0A]/50">{filtered.length} transactions</p>
+          <h1 className="text-2xl font-semibold text-emerald-800">Transaction Monitor</h1>
+          <p className="text-sm text-emerald-800/50">{filtered.length} transactions</p>
         </div>
         <div className="flex gap-3">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0A0A0A]/30" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-800/30" />
             <input
               type="text"
               value={localSearch}
@@ -79,14 +79,14 @@ export default function TransactionMonitor({ searchQuery: propSearchQuery }: Tra
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-white/20">
-                <th className="text-left text-xs font-medium text-[#0A0A0A]/50 uppercase px-4 py-3">ID</th>
-                <th className="text-left text-xs font-medium text-[#0A0A0A]/50 uppercase px-4 py-3">Type</th>
-                <th className="text-left text-xs font-medium text-[#0A0A0A]/50 uppercase px-4 py-3">Description</th>
-                <th className="text-left text-xs font-medium text-[#0A0A0A]/50 uppercase px-4 py-3">Amount</th>
-                <th className="text-left text-xs font-medium text-[#0A0A0A]/50 uppercase px-4 py-3">Status</th>
-                <th className="text-left text-xs font-medium text-[#0A0A0A]/50 uppercase px-4 py-3">Admin</th>
-                <th className="text-left text-xs font-medium text-[#0A0A0A]/50 uppercase px-4 py-3">Actions</th>
+              <tr className="border-b border-emerald-200/20">
+                <th className="text-left text-xs font-medium text-emerald-800/50 uppercase px-4 py-3">ID</th>
+                <th className="text-left text-xs font-medium text-emerald-800/50 uppercase px-4 py-3">Type</th>
+                <th className="text-left text-xs font-medium text-emerald-800/50 uppercase px-4 py-3">Description</th>
+                <th className="text-left text-xs font-medium text-emerald-800/50 uppercase px-4 py-3">Amount</th>
+                <th className="text-left text-xs font-medium text-emerald-800/50 uppercase px-4 py-3">Status</th>
+                <th className="text-left text-xs font-medium text-emerald-800/50 uppercase px-4 py-3">Admin</th>
+                <th className="text-left text-xs font-medium text-emerald-800/50 uppercase px-4 py-3">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10">
@@ -98,7 +98,7 @@ export default function TransactionMonitor({ searchQuery: propSearchQuery }: Tra
                   transition={{ delay: i * 0.03 }}
                   className="hover:bg-white/30 transition-colors"
                 >
-                  <td className="px-4 py-3 text-sm font-mono text-[#0A0A0A]/60">{txn.id.slice(0, 12)}...</td>
+                  <td className="px-4 py-3 text-sm font-mono text-emerald-800/60">{txn.id.slice(0, 12)}...</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1.5">
                       {txn.amount > 0 ? (
@@ -106,10 +106,10 @@ export default function TransactionMonitor({ searchQuery: propSearchQuery }: Tra
                       ) : (
                         <ArrowUpRight className="w-4 h-4 text-[#FF6B6B]" />
                       )}
-                      <span className="text-sm text-[#0A0A0A] capitalize">{txn.type}</span>
+                      <span className="text-sm text-emerald-800 capitalize">{txn.type}</span>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-sm text-[#0A0A0A] max-w-[200px] truncate">{txn.description}</td>
+                  <td className="px-4 py-3 text-sm text-emerald-800 max-w-[200px] truncate">{txn.description}</td>
                   <td className="px-4 py-3">
                     <span className={cn('text-sm font-medium', txn.amount > 0 ? 'text-[#2ECC71]' : 'text-[#FF6B6B]')}>
                       {txn.amount > 0 ? '+' : ''}{txn.amount.toLocaleString('en-US', { style: 'currency', currency: txn.currency })}
@@ -123,7 +123,7 @@ export default function TransactionMonitor({ searchQuery: propSearchQuery }: Tra
                       {txn.status}
                     </GlassBadge>
                   </td>
-                  <td className="px-4 py-3 text-sm text-[#0A0A0A]/50">{txn.adminId ? 'Admin' : '-'}</td>
+                  <td className="px-4 py-3 text-sm text-emerald-800/50">{txn.adminId ? 'Admin' : '-'}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1">
                       {txn.status === 'pending' && (

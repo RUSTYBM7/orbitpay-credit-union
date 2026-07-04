@@ -27,7 +27,7 @@ const GlassSurface = forwardRef<HTMLDivElement, GlassSurfaceProps>(
       borderRadius = '24px',
       padding,
       shadow = true,
-      glowColor = 'rgba(168, 230, 207, 0.15)',
+      glowColor = 'rgba(16, 185, 129, 0.15)',
       onClick,
       style,
       as: Component = 'div',
@@ -38,7 +38,7 @@ const GlassSurface = forwardRef<HTMLDivElement, GlassSurfaceProps>(
       background: `rgba(255, 255, 255, ${opacity})`,
       backdropFilter: `blur(${blur}px) saturate(180%)`,
       WebkitBackdropFilter: `blur(${blur}px) saturate(180%)`,
-      border: `1.2px solid rgba(255, 255, 255, ${borderOpacity})`,
+      border: `1.2px solid rgba(16, 185, 129, ${borderOpacity * 0.5})`,
       borderRadius,
       boxShadow: shadow
         ? `0 8px 32px ${glowColor}, inset 0 1px 0 rgba(255, 255, 255, ${borderOpacity - 0.1})`

@@ -8,7 +8,8 @@ import {
   Phone, Mail, MapPin, ChevronDown, Check, Eye, EyeOff, AlertCircle,
   Wallet, PiggyBank, TrendingDown, Star, Award, Clock, DollarSign,
   HeadphonesIcon, Accessibility, FileCheck, Fingerprint, Video, CheckCircle2,
-  ArrowUpRight, ArrowDownRight, PieChart, Target, Calculator, Handshake
+  ArrowUpRight, ArrowDownRight, PieChart, Target, Calculator, Handshake,
+  Building, Landmark, User, Send, Scan, Gift, FileText
 } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
 
@@ -266,12 +267,12 @@ export default function LandingPage() {
 
   // Features sections
   const coreFeatures = [
-    { icon: Zap, title: 'Instant Transfers', desc: 'Send money anywhere in seconds with zero hidden fees', color: 'from-yellow-400 to-orange-500' },
-    { icon: Shield, title: 'Bank-Grade Security', desc: '256-bit encryption, biometric auth, and 24/7 fraud monitoring', color: 'from-emerald-400 to-teal-500' },
-    { icon: Wallet, title: 'Smart Savings', desc: 'Automatic savings rules and competitive APY up to 5.25%', color: 'from-cyan-400 to-blue-500' },
-    { icon: BarChart3, title: 'Financial Insights', desc: 'AI-powered spending analysis and personalized recommendations', color: 'from-violet-400 to-purple-500' },
-    { icon: Globe, title: 'Global Banking', desc: 'Multi-currency support with live exchange rates in 50+ countries', color: 'from-pink-400 to-rose-500' },
-    { icon: Smartphone, title: 'Mobile First', desc: 'Full-featured mobile app with Face ID and Apple Pay support', color: 'from-indigo-400 to-blue-500' },
+    { icon: Zap, title: 'Instant Transfers', desc: 'Send money anywhere in seconds with zero hidden fees', color: 'from-emerald-400 to-teal-500' },
+    { icon: Shield, title: 'Bank-Grade Security', desc: '256-bit encryption, biometric auth, and 24/7 fraud monitoring', color: 'from-teal-400 to-cyan-500' },
+    { icon: Wallet, title: 'Smart Savings', desc: 'Automatic savings rules and competitive APY up to 5.25%', color: 'from-green-400 to-emerald-500' },
+    { icon: BarChart3, title: 'Financial Insights', desc: 'AI-powered spending analysis and personalized recommendations', color: 'from-emerald-500 to-green-600' },
+    { icon: Globe, title: 'Global Banking', desc: 'Multi-currency support with live exchange rates in 50+ countries', color: 'from-teal-500 to-emerald-600' },
+    { icon: Smartphone, title: 'Mobile First', desc: 'Full-featured mobile app with Face ID and Apple Pay support', color: 'from-cyan-400 to-teal-500' },
   ];
 
   // Account types
@@ -325,24 +326,50 @@ export default function LandingPage() {
     { q: 'What fees should I expect?', a: 'We believe in transparent banking. No monthly fees, no overdraft fees, and no minimum balance fees.' },
   ];
 
+  // Real banking and financial images from Unsplash
+  const heroImage = 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80';
+  const bankBuildingImage = 'https://images.unsplash.com/photo-1541354329998-f4d9a9f9297f?w=800&q=80';
+  const familyImage = 'https://images.unsplash.com/photo-1556751144-21d2d46e4a1f?w=800&q=80';
+  const mobileBankingImage = 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80';
+  const securityVaultImage = 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80';
+  const financialAdvisoryImage = 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80';
+
   return (
-    <div ref={containerRef} className="min-h-screen bg-slate-50 overflow-x-hidden">
-      {/* Dynamic Background */}
+    <div ref={containerRef} className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 overflow-x-hidden">
+      {/* Dynamic Background with Green Theme */}
       <div className="fixed inset-0 pointer-events-none">
         <div
           className="absolute inset-0 transition-all duration-1000"
           style={{
             background: `
-              radial-gradient(ellipse at 20% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
-              radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
-              radial-gradient(ellipse at 40% 60%, rgba(6, 182, 212, 0.05) 0%, transparent 40%)
+              radial-gradient(ellipse at 20% 20%, rgba(16, 185, 129, 0.15) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 80%, rgba(20, 184, 166, 0.12) 0%, transparent 50%),
+              radial-gradient(ellipse at 40% 60%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+              radial-gradient(ellipse at 60% 30%, rgba(34, 197, 94, 0.1) 0%, transparent 45%)
             `
           }}
+        />
+        {/* Animated floating orbs */}
+        <motion.div
+          animate={{
+            x: [0, 100, 0],
+            y: [0, 50, 0],
+          }}
+          transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-gradient-to-br from-emerald-200/30 to-teal-200/20 blur-3xl"
+        />
+        <motion.div
+          animate={{
+            x: [0, -80, 0],
+            y: [0, -60, 0],
+          }}
+          transition={{ duration: 25, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-gradient-to-br from-teal-200/25 to-cyan-200/20 blur-3xl"
         />
       </div>
 
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/50">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-xl border-b border-emerald-100/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
@@ -351,12 +378,12 @@ export default function LandingPage() {
               animate={{ opacity: 1, x: 0 }}
               className="flex items-center gap-3"
             >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/25">
-                <span className="text-white font-bold text-sm">OC</span>
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/25">
+                <Landmark className="w-5 h-5 text-white" />
               </div>
               <div>
                 <span className="font-bold text-slate-900 text-lg tracking-tight">OrbitPay</span>
-                <span className="hidden sm:block text-xs text-slate-500 font-medium">Credit Union</span>
+                <span className="hidden sm:block text-xs text-emerald-600 font-medium">Credit Union</span>
               </div>
             </motion.div>
 
@@ -369,10 +396,10 @@ export default function LandingPage() {
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors relative group"
+                  className="text-sm font-medium text-slate-600 hover:text-emerald-700 transition-colors relative group"
                 >
                   {item}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-500 group-hover:w-full transition-all duration-300" />
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-emerald-500 to-teal-500 group-hover:w-full transition-all duration-300" />
                 </motion.a>
               ))}
             </nav>
@@ -385,7 +412,7 @@ export default function LandingPage() {
             >
               <button
                 onClick={() => setShowLoginModal(true)}
-                className="hidden sm:block text-sm font-medium text-slate-600 hover:text-slate-900 px-4 py-2 transition-colors"
+                className="hidden sm:block text-sm font-medium text-slate-600 hover:text-emerald-700 px-4 py-2 transition-colors"
               >
                 Sign In
               </button>
@@ -394,7 +421,7 @@ export default function LandingPage() {
                   setShowSignupModal(true);
                   setShowAccountTypeModal(true);
                 }}
-                className="bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-300"
+                className="bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:shadow-lg hover:shadow-emerald-500/25 transition-all duration-300"
               >
                 Get Started
               </button>
@@ -425,15 +452,15 @@ export default function LandingPage() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 mb-6"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-200 mb-6"
               >
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-sm font-medium text-blue-700">Now serving 2.4 million members</span>
+                <span className="text-sm font-medium text-emerald-700">Now serving 2.4 million members</span>
               </motion.div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight mb-6">
                 Banking built for your{' '}
-                <span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-500 bg-clip-text text-transparent">
                   future
                 </span>
               </h1>
@@ -450,14 +477,14 @@ export default function LandingPage() {
                     setShowSignupModal(true);
                     setShowAccountTypeModal(true);
                   }}
-                  className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold px-8 py-4 rounded-full hover:shadow-xl hover:shadow-blue-500/25 transition-all duration-300"
+                  className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 text-white font-semibold px-8 py-4 rounded-full hover:shadow-xl hover:shadow-emerald-500/25 transition-all duration-300"
                 >
                   Open Free Account
                   <ArrowRight className="w-5 h-5" />
                 </button>
                 <button
                   onClick={() => setShowLoginModal(true)}
-                  className="inline-flex items-center justify-center gap-2 bg-white text-slate-700 font-semibold px-8 py-4 rounded-full border border-slate-200 hover:border-slate-300 hover:shadow-lg transition-all duration-300"
+                  className="inline-flex items-center justify-center gap-2 bg-white text-slate-700 font-semibold px-8 py-4 rounded-full border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 hover:shadow-lg transition-all duration-300"
                 >
                   Sign In
                 </button>
@@ -480,18 +507,18 @@ export default function LandingPage() {
               </div>
             </motion.div>
 
-            {/* Right - Dashboard Preview */}
+            {/* Right - Dashboard Preview with Glassmorphism */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               className="relative"
             >
-              {/* Main Card */}
-              <div className="relative z-10 bg-white rounded-3xl shadow-2xl shadow-slate-900/10 p-6 lg:p-8">
+              {/* Main Card with Green Glass Effect */}
+              <div className="relative z-10 glass-card p-6 lg:p-8">
                 <div className="flex items-center justify-between mb-6">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
                       <CreditCard className="w-5 h-5 text-white" />
                     </div>
                     <div>
@@ -509,15 +536,17 @@ export default function LandingPage() {
 
                 {/* Quick Actions */}
                 <div className="grid grid-cols-4 gap-3 mb-6">
-                  {['Send', 'Request', 'Deposit', 'More'].map((action, i) => (
-                    <button key={action} className="flex flex-col items-center gap-1 p-3 rounded-xl bg-slate-50 hover:bg-slate-100 transition-colors">
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
-                        {i === 0 && <ArrowUpRight className="w-4 h-4 text-white" />}
-                        {i === 1 && <ArrowDownRight className="w-4 h-4 text-white" />}
-                        {i === 2 && <ArrowUpRight className="w-4 h-4 text-white" />}
-                        {i === 3 && <ChevronDown className="w-4 h-4 text-white" />}
+                  {[
+                    { icon: Send, label: 'Send' },
+                    { icon: ArrowDownRight, label: 'Request' },
+                    { icon: ArrowUpRight, label: 'Deposit' },
+                    { icon: ChevronDown, label: 'More' },
+                  ].map((action, i) => (
+                    <button key={action.label} className="flex flex-col items-center gap-1 p-3 rounded-xl bg-white/50 hover:bg-emerald-50 transition-colors">
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+                        <action.icon className="w-4 h-4 text-white" />
                       </div>
-                      <span className="text-xs font-medium text-slate-600">{action}</span>
+                      <span className="text-xs font-medium text-slate-600">{action.label}</span>
                     </button>
                   ))}
                 </div>
@@ -529,9 +558,9 @@ export default function LandingPage() {
                     { name: 'Whole Foods Market', amount: '-$87.32', type: 'expense', time: '2h ago' },
                     { name: 'Salary Deposit', amount: '+$4,250.00', type: 'income', time: '1d ago' },
                   ].map((txn, i) => (
-                    <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-slate-50">
+                    <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-white/50">
                       <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-full flex items-center justify-center ${txn.type === 'income' ? 'bg-emerald-100' : 'bg-slate-200'}`}>
+                        <div className={`w-10 h-10 rounded-full flex items-center justify-center ${txn.type === 'income' ? 'bg-emerald-100' : 'bg-slate-100'}`}>
                           {txn.type === 'income' ? (
                             <ArrowDownRight className="w-5 h-5 text-emerald-600" />
                           ) : (
@@ -551,13 +580,13 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              {/* Floating Cards */}
+              {/* Floating Cards with Green Theme */}
               <motion.div
                 animate={{ y: [-10, 10, -10] }}
                 transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
                 className="absolute -top-6 -right-6 z-20"
               >
-                <div className="bg-white rounded-2xl shadow-xl shadow-slate-900/10 p-4">
+                <div className="glass-card p-4">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
                       <TrendingUp className="w-5 h-5 text-white" />
@@ -575,9 +604,9 @@ export default function LandingPage() {
                 transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
                 className="absolute -bottom-4 -left-4 z-20"
               >
-                <div className="bg-white rounded-2xl shadow-xl shadow-slate-900/10 p-4">
+                <div className="glass-card p-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-400 to-purple-500 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-cyan-500 flex items-center justify-center">
                       <Bot className="w-5 h-5 text-white" />
                     </div>
                     <div>
@@ -593,7 +622,7 @@ export default function LandingPage() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-white border-y border-slate-100">
+      <section className="py-16 bg-white/80 backdrop-blur-sm border-y border-emerald-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
             {stats.map((stat, i) => (
@@ -605,8 +634,8 @@ export default function LandingPage() {
                 transition={{ delay: i * 0.1 }}
                 className="text-center"
               >
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-50 mb-4">
-                  <stat.icon className="w-6 h-6 text-blue-600" />
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-50 mb-4">
+                  <stat.icon className="w-6 h-6 text-emerald-600" />
                 </div>
                 <p className="text-3xl lg:text-4xl font-bold text-slate-900 mb-1">{stat.value}</p>
                 <p className="text-sm text-slate-500 font-medium">{stat.label}</p>
@@ -616,8 +645,74 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Account Types Section */}
+      {/* About Section with Real Image */}
       <section className="py-20 lg:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl">
+                <img
+                  src={bankBuildingImage}
+                  alt="OrbitPay Headquarters"
+                  className="w-full h-auto object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/40 to-transparent" />
+              </div>
+              <div className="absolute mt-4 -ml-8 glass-card p-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center">
+                    <Building className="w-6 h-6 text-emerald-600" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-slate-900">Est. 1952</p>
+                    <p className="text-sm text-slate-500">Serving communities for 70+ years</p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-emerald-700 text-sm font-medium mb-4">
+                <Landmark className="w-4 h-4" />
+                About OrbitPay
+              </span>
+              <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-6">
+                A Credit Union Built on Trust & Community
+              </h2>
+              <p className="text-lg text-slate-600 mb-6 leading-relaxed">
+                For over seven decades, OrbitPay Credit Union has been the financial partner of choice for millions of families and businesses. As a not-for-profit cooperative, we return value to our members through better rates, lower fees, and personalized service.
+              </p>
+              <p className="text-slate-600 mb-8 leading-relaxed">
+                Our mission is simple: to help you achieve financial success. Whether you're buying your first home, saving for retirement, or growing your business, we're here to support your journey every step of the way.
+              </p>
+              <div className="grid grid-cols-2 gap-4">
+                {[
+                  { icon: Award, label: '70+ Years of Service' },
+                  { icon: Users, label: '2.4M+ Members' },
+                  { icon: Building, label: '250+ Branches' },
+                  { icon: Globe, label: '19 Countries' },
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-emerald-50/50">
+                    <item.icon className="w-5 h-5 text-emerald-600" />
+                    <span className="text-sm font-medium text-slate-700">{item.label}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Account Types Section */}
+      <section className="py-20 lg:py-28 bg-white/80 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -625,6 +720,10 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-emerald-700 text-sm font-medium mb-4">
+              <Wallet className="w-4 h-4" />
+              Account Options
+            </span>
             <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-4">
               Choose Your Account
             </h2>
@@ -643,9 +742,9 @@ export default function LandingPage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                className="bg-white rounded-3xl p-8 shadow-lg shadow-slate-200/50 hover:shadow-xl hover:shadow-slate-300/50 transition-all duration-300"
+                className="glass-card p-8"
               >
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center mb-6">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center mb-6">
                   <account.icon className="w-7 h-7 text-white" />
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-2">{account.name}</h3>
@@ -660,7 +759,7 @@ export default function LandingPage() {
                 </ul>
                 <button
                   onClick={() => handleSelectAccountType(account.type as 'checking' | 'savings' | 'joint')}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-300"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold hover:shadow-lg hover:shadow-emerald-500/25 transition-all duration-300"
                 >
                   Open {account.name}
                 </button>
@@ -671,7 +770,7 @@ export default function LandingPage() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 lg:py-28 bg-white">
+      <section className="py-20 lg:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -679,6 +778,10 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-emerald-700 text-sm font-medium mb-4">
+              <Sparkles className="w-4 h-4" />
+              Premium Features
+            </span>
             <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-4">
               Everything You Need in One App
             </h2>
@@ -697,7 +800,7 @@ export default function LandingPage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 whileHover={{ y: -5, transition: { duration: 0.3 } }}
-                className="group p-6 lg:p-8 rounded-3xl bg-slate-50 hover:bg-white border border-slate-100 hover:border-slate-200 hover:shadow-lg transition-all duration-300"
+                className="group glass-card p-6 lg:p-8"
               >
                 <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center text-white mb-6 group-hover:scale-110 transition-transform duration-300`}>
                   <feature.icon className="w-7 h-7" />
@@ -710,8 +813,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Security Section */}
-      <section className="py-20 lg:py-28">
+      {/* Security Section with Real Image */}
+      <section className="py-20 lg:py-28 bg-white/80 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div
@@ -755,28 +858,28 @@ export default function LandingPage() {
               viewport={{ once: true }}
               className="relative"
             >
-              <div className="bg-gradient-to-br from-blue-600 to-purple-600 rounded-3xl p-8 lg:p-12 text-white">
+              <div className="bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600 rounded-3xl p-8 lg:p-12 text-white">
                 <div className="flex items-center gap-4 mb-8">
                   <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center">
                     <Shield className="w-8 h-8" />
                   </div>
                   <div>
                     <p className="font-bold text-lg">FDIC Insured</p>
-                    <p className="text-blue-100">Up to $250,000</p>
+                    <p className="text-emerald-100">Up to $250,000</p>
                   </div>
                 </div>
 
                 <div className="space-y-6">
                   <div className="flex items-center justify-between p-4 bg-white/10 rounded-xl">
-                    <span className="text-blue-100">Encryption Level</span>
+                    <span className="text-emerald-100">Encryption Level</span>
                     <span className="font-bold">256-bit AES</span>
                   </div>
                   <div className="flex items-center justify-between p-4 bg-white/10 rounded-xl">
-                    <span className="text-blue-100">Security Score</span>
+                    <span className="text-emerald-100">Security Score</span>
                     <span className="font-bold">98/100</span>
                   </div>
                   <div className="flex items-center justify-between p-4 bg-white/10 rounded-xl">
-                    <span className="text-blue-100">24/7 Monitoring</span>
+                    <span className="text-emerald-100">24/7 Monitoring</span>
                     <span className="font-bold">Active</span>
                   </div>
                 </div>
@@ -786,7 +889,7 @@ export default function LandingPage() {
               <motion.div
                 animate={{ y: [-5, 5, -5] }}
                 transition={{ duration: 4, repeat: Infinity }}
-                className="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-xl p-4"
+                className="absolute -bottom-6 -right-6 glass-card p-4"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center">
@@ -804,10 +907,10 @@ export default function LandingPage() {
       </section>
 
       {/* AI Features Section */}
-      <section className="py-20 lg:py-28 bg-gradient-to-br from-slate-900 via-blue-900 to-purple-900 text-white overflow-hidden relative">
+      <section className="py-20 lg:py-28 bg-gradient-to-br from-emerald-900 via-teal-900 to-cyan-900 text-white overflow-hidden relative">
         <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500 rounded-full blur-3xl" />
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-emerald-500 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-teal-500 rounded-full blur-3xl" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -818,8 +921,8 @@ export default function LandingPage() {
             className="text-center mb-16"
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 mb-6">
-              <Bot className="w-5 h-5 text-cyan-400" />
-              <span className="text-sm font-medium text-cyan-400">Powered by Advanced AI</span>
+              <Bot className="w-5 h-5 text-emerald-400" />
+              <span className="text-sm font-medium text-emerald-400">Powered by Advanced AI</span>
             </div>
             <h2 className="text-3xl lg:text-4xl font-bold mb-4">
               Smarter Banking with AI
@@ -845,7 +948,7 @@ export default function LandingPage() {
                 transition={{ delay: i * 0.1 }}
                 className="bg-white/5 backdrop-blur-xl rounded-2xl p-6 border border-white/10"
               >
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center mb-4">
                   <feature.icon className="w-6 h-6 text-white" />
                 </div>
                 <h3 className="font-bold text-lg mb-2">{feature.title}</h3>
@@ -856,8 +959,76 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Mobile App Section with Real Image */}
+      <section className="py-20 lg:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="order-2 lg:order-1"
+            >
+              <img
+                src={mobileBankingImage}
+                alt="Mobile Banking App"
+                className="rounded-3xl shadow-2xl"
+              />
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="order-1 lg:order-2"
+            >
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-emerald-700 text-sm font-medium mb-4">
+                <Smartphone className="w-4 h-4" />
+                Mobile Banking
+              </span>
+              <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-6">
+                Banking on the Go
+              </h2>
+              <p className="text-lg text-slate-600 mb-8 leading-relaxed">
+                Manage your finances from anywhere with our award-winning mobile app. Deposit checks,
+                pay bills, transfer money, and track your spending - all from the palm of your hand.
+              </p>
+              <div className="space-y-4 mb-8">
+                {[
+                  { icon: Scan, label: 'Mobile Check Deposit' },
+                  { icon: Send, label: 'Instant Transfers' },
+                  { icon: Shield, label: 'Face ID & Touch ID' },
+                  { icon: CreditScore, label: 'Apple Pay & Google Pay' },
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center">
+                      <item.icon className="w-5 h-5 text-emerald-600" />
+                    </div>
+                    <span className="text-slate-700 font-medium">{item.label}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="flex items-center gap-4">
+                <button className="px-6 py-3 rounded-xl bg-slate-900 text-white font-medium flex items-center gap-2 hover:bg-slate-800 transition-colors">
+                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                  </svg>
+                  App Store
+                </button>
+                <button className="px-6 py-3 rounded-xl bg-slate-900 text-white font-medium flex items-center gap-2 hover:bg-slate-800 transition-colors">
+                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+                  </svg>
+                  Google Play
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* Testimonials Section */}
-      <section className="py-20 lg:py-28 bg-white">
+      <section className="py-20 lg:py-28 bg-white/80 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -865,6 +1036,10 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-emerald-700 text-sm font-medium mb-4">
+              <Star className="w-4 h-4" />
+              Member Stories
+            </span>
             <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-4">
               Loved by Members
             </h2>
@@ -881,7 +1056,7 @@ export default function LandingPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-slate-50 rounded-3xl p-8"
+                className="glass-card p-8"
               >
                 <div className="flex items-center gap-1 mb-4">
                   {[...Array(5)].map((_, j) => (
@@ -911,6 +1086,10 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-emerald-700 text-sm font-medium mb-4">
+              <FileText className="w-4 h-4" />
+              Help Center
+            </span>
             <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-4">
               Frequently Asked Questions
             </h2>
@@ -927,7 +1106,7 @@ export default function LandingPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-white rounded-2xl border border-slate-200 overflow-hidden"
+                className="glass-card overflow-hidden"
               >
                 <details className="group">
                   <summary className="flex items-center justify-between p-6 cursor-pointer list-none">
@@ -945,13 +1124,13 @@ export default function LandingPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 lg:py-28 bg-white">
+      <section className="py-20 lg:py-28 bg-white/80 backdrop-blur-sm">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 rounded-3xl p-8 lg:p-16 text-center text-white relative overflow-hidden"
+            className="bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600 rounded-3xl p-8 lg:p-16 text-center text-white relative overflow-hidden"
           >
             <div className="absolute inset-0 opacity-10">
               <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl" />
@@ -962,7 +1141,7 @@ export default function LandingPage() {
               <h2 className="text-3xl lg:text-4xl font-bold mb-4">
                 Ready to Start Banking Better?
               </h2>
-              <p className="text-lg text-blue-100 mb-8 max-w-2xl mx-auto">
+              <p className="text-lg text-emerald-100 mb-8 max-w-2xl mx-auto">
                 Open your free account in minutes. No credit check required,
                 no monthly fees, and start earning up to 5.25% APY today.
               </p>
@@ -972,7 +1151,7 @@ export default function LandingPage() {
                     setShowSignupModal(true);
                     setShowAccountTypeModal(true);
                   }}
-                  className="inline-flex items-center justify-center gap-2 bg-white text-blue-600 font-bold px-8 py-4 rounded-full hover:bg-blue-50 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 bg-white text-emerald-600 font-bold px-8 py-4 rounded-full hover:bg-emerald-50 transition-colors"
                 >
                   Open Free Account
                   <ArrowRight className="w-5 h-5" />
@@ -987,12 +1166,12 @@ export default function LandingPage() {
       </section>
 
       {/* Accessibility Section */}
-      <section className="py-16 bg-slate-100">
+      <section className="py-16 bg-emerald-50/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center">
-                <Accessibility className="w-7 h-7 text-blue-600" />
+              <div className="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center">
+                <Accessibility className="w-7 h-7 text-emerald-600" />
               </div>
               <div>
                 <h3 className="font-bold text-slate-900 text-lg">Accessibility First</h3>
@@ -1001,7 +1180,7 @@ export default function LandingPage() {
             </div>
             <div className="flex flex-wrap gap-4">
               {['WCAG 2.1 AAA Compliant', 'Screen Reader Support', 'High Contrast Mode', 'Keyboard Navigation'].map((tag, i) => (
-                <span key={i} className="px-4 py-2 bg-white rounded-full text-sm font-medium text-slate-700 border border-slate-200">
+                <span key={i} className="px-4 py-2 glass-card rounded-full text-sm font-medium text-slate-700">
                   {tag}
                 </span>
               ))}
@@ -1016,8 +1195,8 @@ export default function LandingPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 mb-12">
             <div className="col-span-2">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">OC</span>
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+                  <Landmark className="w-5 h-5 text-white" />
                 </div>
                 <span className="font-bold text-lg">OrbitPay</span>
               </div>
@@ -1026,13 +1205,13 @@ export default function LandingPage() {
                 with their financial future.
               </p>
               <div className="flex items-center gap-4">
-                <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-slate-700 transition-colors">
+                <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-emerald-600 transition-colors">
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
                 </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-slate-700 transition-colors">
+                <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-emerald-600 transition-colors">
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                 </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-slate-700 transition-colors">
+                <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-emerald-600 transition-colors">
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                 </a>
               </div>
@@ -1049,7 +1228,7 @@ export default function LandingPage() {
                 <ul className="space-y-2">
                   {column.links.map((link, j) => (
                     <li key={j}>
-                      <a href="#" className="text-sm text-slate-400 hover:text-white transition-colors">
+                      <a href="#" className="text-sm text-slate-400 hover:text-emerald-400 transition-colors">
                         {link}
                       </a>
                     </li>
@@ -1082,14 +1261,14 @@ export default function LandingPage() {
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto"
+            className="glass-card w-full max-w-md max-h-[90vh] overflow-y-auto"
           >
             <div className="p-8">
               {/* Header */}
               <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
-                    <span className="text-white font-bold">OC</span>
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+                    <Landmark className="w-6 h-6 text-white" />
                   </div>
                   <div>
                     <h2 className="text-xl font-bold text-slate-900">Welcome Back</h2>
@@ -1098,7 +1277,7 @@ export default function LandingPage() {
                 </div>
                 <button
                   onClick={() => setShowLoginModal(false)}
-                  className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+                  className="p-2 hover:bg-emerald-50 rounded-lg transition-colors"
                 >
                   <svg className="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -1125,7 +1304,7 @@ export default function LandingPage() {
                       value={loginForm.email}
                       onChange={(e) => setLoginForm({ ...loginForm, email: e.target.value })}
                       placeholder="you@example.com"
-                      className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all"
+                      className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -1139,7 +1318,7 @@ export default function LandingPage() {
                       value={loginForm.password}
                       onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
                       placeholder="Enter your password"
-                      className="w-full pl-12 pr-12 py-3.5 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all"
+                      className="w-full pl-12 pr-12 py-3.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
                     />
                     <button
                       type="button"
@@ -1157,11 +1336,11 @@ export default function LandingPage() {
                       type="checkbox"
                       checked={loginForm.rememberMe}
                       onChange={(e) => setLoginForm({ ...loginForm, rememberMe: e.target.checked })}
-                      className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                      className="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
                     />
                     <span className="text-sm text-slate-600">Remember me</span>
                   </label>
-                  <a href="#" className="text-sm font-medium text-blue-600 hover:text-blue-700">
+                  <a href="#" className="text-sm font-medium text-emerald-600 hover:text-emerald-700">
                     Forgot password?
                   </a>
                 </div>
@@ -1169,7 +1348,7 @@ export default function LandingPage() {
                 <button
                   onClick={handleLogin}
                   disabled={isLoggingIn}
-                  className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold hover:shadow-lg hover:shadow-emerald-500/25 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isLoggingIn ? (
                     <>
@@ -1189,13 +1368,13 @@ export default function LandingPage() {
                     <div className="w-full border-t border-slate-200" />
                   </div>
                   <div className="relative flex justify-center">
-                    <span className="px-4 bg-white text-sm text-slate-500">or</span>
+                    <span className="px-4 glass-card text-sm text-slate-500">or</span>
                   </div>
                 </div>
 
                 <button
                   onClick={handleDemoLogin}
-                  className="w-full py-4 rounded-xl bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 transition-colors"
+                  className="w-full py-4 rounded-xl bg-slate-100 text-slate-700 font-semibold hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
                 >
                   Try Demo Account
                 </button>
@@ -1208,7 +1387,7 @@ export default function LandingPage() {
                       setShowSignupModal(true);
                       setShowAccountTypeModal(true);
                     }}
-                    className="font-semibold text-blue-600 hover:text-blue-700"
+                    className="font-semibold text-emerald-600 hover:text-emerald-700"
                   >
                     Open Account
                   </button>
@@ -1229,10 +1408,10 @@ export default function LandingPage() {
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto"
+            className="glass-card w-full max-w-lg max-h-[90vh] overflow-y-auto"
           >
             {/* Step Indicator */}
-            <div className="p-6 border-b border-slate-100">
+            <div className="p-6 border-b border-emerald-100">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xl font-bold text-slate-900">Open Your Account</h2>
                 <button
@@ -1243,7 +1422,7 @@ export default function LandingPage() {
                     setShowIdentityModal(false);
                     setShowReviewModal(false);
                   }}
-                  className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+                  className="p-2 hover:bg-emerald-50 rounded-lg transition-colors"
                 >
                   <svg className="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -1256,7 +1435,7 @@ export default function LandingPage() {
                     <div
                       className={`h-full rounded-full transition-all duration-300 ${
                         step <= (showIdentityModal ? 3 : showPersonalInfoModal ? 2 : showReviewModal ? 4 : 1)
-                          ? 'bg-gradient-to-r from-blue-500 to-purple-500'
+                          ? 'bg-gradient-to-r from-emerald-500 to-teal-500'
                           : ''
                       }`}
                       style={{ width: step <= (showReviewModal ? 4 : showIdentityModal ? 3 : showPersonalInfoModal ? 2 : 1) ? '100%' : '0%' }}
@@ -1278,11 +1457,11 @@ export default function LandingPage() {
                     <button
                       key={account.type}
                       onClick={() => handleSelectAccountType(account.type as 'checking' | 'savings' | 'joint')}
-                      className="w-full p-4 rounded-xl border-2 border-slate-200 hover:border-blue-500 transition-colors text-left"
+                      className="w-full p-4 rounded-xl border-2 border-slate-200 hover:border-emerald-500 transition-colors text-left"
                     >
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center">
-                          <account.icon className="w-6 h-6 text-blue-600" />
+                        <div className="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center">
+                          <account.icon className="w-6 h-6 text-emerald-600" />
                         </div>
                         <div className="flex-1">
                           <p className="font-semibold text-slate-900">{account.name}</p>
@@ -1308,7 +1487,7 @@ export default function LandingPage() {
                         value={signupForm.firstName}
                         onChange={(e) => setSignupForm({ ...signupForm, firstName: e.target.value })}
                         placeholder="John"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                       />
                     </div>
                     <div>
@@ -1318,7 +1497,7 @@ export default function LandingPage() {
                         value={signupForm.lastName}
                         onChange={(e) => setSignupForm({ ...signupForm, lastName: e.target.value })}
                         placeholder="Doe"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                       />
                     </div>
                   </div>
@@ -1328,7 +1507,7 @@ export default function LandingPage() {
                       type="date"
                       value={signupForm.dateOfBirth}
                       onChange={(e) => setSignupForm({ ...signupForm, dateOfBirth: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                     />
                   </div>
                   <div>
@@ -1339,7 +1518,7 @@ export default function LandingPage() {
                       onChange={(e) => setSignupForm({ ...signupForm, ssn: e.target.value })}
                       placeholder="1234"
                       maxLength={4}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                     />
                     <p className="text-xs text-slate-500 mt-1">We use this to verify your identity and protect your account</p>
                   </div>
@@ -1350,7 +1529,7 @@ export default function LandingPage() {
                       value={signupForm.phone}
                       onChange={(e) => setSignupForm({ ...signupForm, phone: e.target.value })}
                       placeholder="+1 (555) 123-4567"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                     />
                   </div>
                   <div>
@@ -1360,7 +1539,7 @@ export default function LandingPage() {
                       value={signupForm.email}
                       onChange={(e) => setSignupForm({ ...signupForm, email: e.target.value })}
                       placeholder="you@example.com"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                     />
                   </div>
                   <div>
@@ -1370,7 +1549,7 @@ export default function LandingPage() {
                       value={signupForm.confirmEmail}
                       onChange={(e) => setSignupForm({ ...signupForm, confirmEmail: e.target.value })}
                       placeholder="you@example.com"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                     />
                   </div>
                 </div>
@@ -1380,13 +1559,13 @@ export default function LandingPage() {
                       setShowPersonalInfoModal(false);
                       setShowAccountTypeModal(true);
                     }}
-                    className="flex-1 py-3 rounded-xl border border-slate-200 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+                    className="flex-1 py-3 rounded-xl border border-slate-200 text-slate-700 font-semibold hover:bg-emerald-50 transition-colors"
                   >
                     Back
                   </button>
                   <button
                     onClick={handlePersonalInfoSubmit}
-                    className="flex-1 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all"
+                    className="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold hover:shadow-lg hover:shadow-emerald-500/25 transition-all"
                   >
                     Continue
                   </button>
@@ -1404,7 +1583,7 @@ export default function LandingPage() {
                     <select
                       value={signupForm.idType}
                       onChange={(e) => setSignupForm({ ...signupForm, idType: e.target.value as any })}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                     >
                       <option value="">Select ID type</option>
                       <option value="drivers_license">Driver's License</option>
@@ -1419,7 +1598,7 @@ export default function LandingPage() {
                       value={signupForm.idNumber}
                       onChange={(e) => setSignupForm({ ...signupForm, idNumber: e.target.value })}
                       placeholder="Enter ID number"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
@@ -1429,7 +1608,7 @@ export default function LandingPage() {
                         type="date"
                         value={signupForm.issueDate}
                         onChange={(e) => setSignupForm({ ...signupForm, issueDate: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                       />
                     </div>
                     <div>
@@ -1438,14 +1617,14 @@ export default function LandingPage() {
                         type="date"
                         value={signupForm.expiryDate}
                         onChange={(e) => setSignupForm({ ...signupForm, expiryDate: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                       />
                     </div>
                   </div>
 
-                  <div className="p-4 bg-blue-50 rounded-xl flex items-start gap-3">
-                    <FileCheck className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                    <p className="text-sm text-blue-700">
+                  <div className="p-4 bg-emerald-50 rounded-xl flex items-start gap-3">
+                    <FileCheck className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                    <p className="text-sm text-emerald-700">
                       Your information is encrypted and secure. We use bank-level security
                       to protect your personal data.
                     </p>
@@ -1457,13 +1636,13 @@ export default function LandingPage() {
                       setShowIdentityModal(false);
                       setShowPersonalInfoModal(true);
                     }}
-                    className="flex-1 py-3 rounded-xl border border-slate-200 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+                    className="flex-1 py-3 rounded-xl border border-slate-200 text-slate-700 font-semibold hover:bg-emerald-50 transition-colors"
                   >
                     Back
                   </button>
                   <button
                     onClick={handleIdentitySubmit}
-                    className="flex-1 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all"
+                    className="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold hover:shadow-lg hover:shadow-emerald-500/25 transition-all"
                   >
                     Continue
                   </button>
@@ -1476,7 +1655,7 @@ export default function LandingPage() {
               <div className="p-6">
                 <h3 className="text-lg font-semibold text-slate-900 mb-4">Review & Agree</h3>
                 <div className="space-y-4 max-h-60 overflow-y-auto">
-                  <div className="p-4 bg-slate-50 rounded-xl">
+                  <div className="p-4 bg-emerald-50/50 rounded-xl">
                     <h4 className="font-medium text-slate-900 mb-2">Account Summary</h4>
                     <div className="space-y-2 text-sm text-slate-600">
                       <p><span className="font-medium">Account Type:</span> {signupForm.accountType === 'checking' ? 'Primary Checking' : signupForm.accountType === 'savings' ? 'High-Yield Savings' : 'Joint Account'}</p>
@@ -1486,36 +1665,36 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <label className="flex items-start gap-3 p-4 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+                  <label className="flex items-start gap-3 p-4 rounded-xl border border-slate-200 cursor-pointer hover:bg-emerald-50/30">
                     <input
                       type="checkbox"
                       checked={signupForm.agreedToTerms}
                       onChange={(e) => setSignupForm({ ...signupForm, agreedToTerms: e.target.checked })}
-                      className="w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 mt-0.5"
+                      className="w-5 h-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 mt-0.5"
                     />
                     <span className="text-sm text-slate-600">
-                      I agree to the <a href="#" className="text-blue-600 hover:underline">Terms of Service</a> and <a href="#" className="text-blue-600 hover:underline">Electronic Disclosure</a> *
+                      I agree to the <a href="#" className="text-emerald-600 hover:underline">Terms of Service</a> and <a href="#" className="text-emerald-600 hover:underline">Electronic Disclosure</a> *
                     </span>
                   </label>
 
-                  <label className="flex items-start gap-3 p-4 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+                  <label className="flex items-start gap-3 p-4 rounded-xl border border-slate-200 cursor-pointer hover:bg-emerald-50/30">
                     <input
                       type="checkbox"
                       checked={signupForm.agreedToPrivacy}
                       onChange={(e) => setSignupForm({ ...signupForm, agreedToPrivacy: e.target.checked })}
-                      className="w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 mt-0.5"
+                      className="w-5 h-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 mt-0.5"
                     />
                     <span className="text-sm text-slate-600">
-                      I have read and agree to the <a href="#" className="text-blue-600 hover:underline">Privacy Policy</a> *
+                      I have read and agree to the <a href="#" className="text-emerald-600 hover:underline">Privacy Policy</a> *
                     </span>
                   </label>
 
-                  <label className="flex items-start gap-3 p-4 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+                  <label className="flex items-start gap-3 p-4 rounded-xl border border-slate-200 cursor-pointer hover:bg-emerald-50/30">
                     <input
                       type="checkbox"
                       checked={signupForm.agreedToCreditCheck}
                       onChange={(e) => setSignupForm({ ...signupForm, agreedToCreditCheck: e.target.checked })}
-                      className="w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 mt-0.5"
+                      className="w-5 h-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 mt-0.5"
                     />
                     <span className="text-sm text-slate-600">
                       I consent to a soft credit check for account opening purposes *
@@ -1528,14 +1707,14 @@ export default function LandingPage() {
                       setShowReviewModal(false);
                       setShowIdentityModal(true);
                     }}
-                    className="flex-1 py-3 rounded-xl border border-slate-200 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+                    className="flex-1 py-3 rounded-xl border border-slate-200 text-slate-700 font-semibold hover:bg-emerald-50 transition-colors"
                   >
                     Back
                   </button>
                   <button
                     onClick={handleFinalSubmit}
                     disabled={!signupForm.agreedToTerms || !signupForm.agreedToPrivacy || !signupForm.agreedToCreditCheck}
-                    className="flex-1 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold hover:shadow-lg hover:shadow-emerald-500/25 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Open Account
                   </button>
@@ -1554,7 +1733,7 @@ export default function LandingPage() {
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 text-center"
+            className="glass-card w-full max-w-md p-8 text-center"
           >
             <motion.div
               initial={{ scale: 0 }}
@@ -1569,7 +1748,7 @@ export default function LandingPage() {
               Thank you for choosing OrbitPay. We've sent a verification email to {signupForm.email}.
               Your account will be activated once you verify your email address.
             </p>
-            <div className="bg-slate-50 rounded-xl p-4 mb-6">
+            <div className="bg-emerald-50/50 rounded-xl p-4 mb-6">
               <p className="text-sm text-slate-600 mb-2">What's next?</p>
               <ul className="text-sm text-slate-700 space-y-1 text-left">
                 <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Check your email for verification link</li>
@@ -1583,7 +1762,7 @@ export default function LandingPage() {
                 setShowSignupModal(false);
                 setSignupStep(1);
               }}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all"
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold hover:shadow-lg hover:shadow-emerald-500/25 transition-all"
             >
               Done
             </button>

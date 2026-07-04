@@ -12,30 +12,30 @@ const GlassInput = forwardRef<HTMLInputElement, GlassInputProps>(
     return (
       <div className="w-full space-y-1.5">
         {label && (
-          <label className="block text-sm font-medium text-[#0A0A0A]/70 px-1">
+          <label className="block text-sm font-medium text-emerald-800/80 px-1">
             {label}
           </label>
         )}
         <div className="relative">
           {icon && (
-            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-[#0A0A0A]/40">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-600/50">
               {icon}
             </div>
           )}
           <input
             ref={ref}
             className={cn(
-              'w-full glass-input px-4 py-3.5 text-[#0A0A0A] placeholder:text-[#0A0A0A]/30',
+              'w-full glass-input px-4 py-3.5 text-emerald-900 placeholder:text-emerald-700/30',
               'focus:outline-none transition-all duration-200',
               icon && 'pl-11',
-              error && 'border-[#FF6B6B]/50 focus:border-[#FF6B6B]',
+              error && 'border-red-400/50 focus:border-red-400',
               className
             )}
             {...props}
           />
         </div>
         {error && (
-          <p className="text-xs text-[#FF6B6B] px-1">{error}</p>
+          <p className="text-xs text-red-500 px-1">{error}</p>
         )}
       </div>
     );

@@ -111,8 +111,8 @@ export default function HomeScreen() {
               className="w-8 h-8 rounded-full border-2 border-white/40"
             />
             <div>
-              <p className="text-xs text-[#0A0A0A]/50">Hello,</p>
-              <p className="text-sm font-medium text-[#0A0A0A]">{user.fullName.split(' ')[0]}</p>
+              <p className="text-xs text-emerald-600/60">Hello,</p>
+              <p className="text-sm font-medium text-emerald-800">{user.fullName.split(' ')[0]}</p>
             </div>
           </GlassSurface>
           <motion.div
@@ -130,7 +130,7 @@ export default function HomeScreen() {
           onClick={() => {}}
           className="relative w-11 h-11 glass-button rounded-full flex items-center justify-center"
         >
-          <Bell className="w-5 h-5 text-[#0A0A0A]" />
+          <Bell className="w-5 h-5 text-emerald-800" />
           {unreadCount > 0 && (
             <motion.span
               initial={{ scale: 0 }}
@@ -167,7 +167,7 @@ export default function HomeScreen() {
                 transition={{ duration: 1.5, repeat: Infinity }}
               />
             </div>
-            <p className="text-sm text-[#0A0A0A]/80 h-5">
+            <p className="text-sm text-emerald-700/80 h-5">
               {aiTypingText}
               <motion.span
                 animate={{ opacity: [1, 0] }}
@@ -188,8 +188,8 @@ export default function HomeScreen() {
         <GlassCard intensity="high" className="p-6 relative overflow-hidden">
           {/* Dynamic Background */}
           <div className="absolute inset-0 opacity-40">
-            <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-[#A8E6CF]/60 to-transparent rounded-full blur-3xl" />
-            <div className="absolute bottom-0 left-0 w-40 h-40 bg-gradient-to-tr from-[#DDA0DD]/50 to-transparent rounded-full blur-3xl" />
+            <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-emerald-300/60 to-transparent rounded-full blur-3xl" />
+            <div className="absolute bottom-0 left-0 w-40 h-40 bg-gradient-to-tr from-teal-300/50 to-transparent rounded-full blur-3xl" />
           </div>
 
           <div className="relative z-10">
@@ -209,11 +209,11 @@ export default function HomeScreen() {
             </div>
 
             <div className="mb-4">
-              <p className="text-xs text-[#0A0A0A]/50 mb-1">
+              <p className="text-xs text-emerald-600/50 mb-1">
                 1 {selectedCurrency} = {selectedCurrency === 'USD' ? '1.00' : (1 / (currencyRates.find(r => r.code === selectedCurrency)?.rate || 1)).toFixed(2)} USD
               </p>
               <div className="flex items-end gap-3">
-                <h1 className="text-4xl font-light text-[#0A0A0A] tracking-tight">
+                <h1 className="text-4xl font-light text-emerald-800 tracking-tight">
                   {showBalance
                     ? `${currencySymbols[selectedCurrency]}${balanceMap[selectedCurrency]?.toLocaleString('en-US', { minimumFractionDigits: 2 })}`
                     : '••••••'}
@@ -255,7 +255,7 @@ export default function HomeScreen() {
                 <TrendingUp className="w-3 h-3" />
                 +${weeklyChange.toFixed(2)}
               </motion.span>
-              <span className="text-xs text-[#0A0A0A]/40">this week</span>
+              <span className="text-xs text-emerald-600/40">this week</span>
             </div>
 
             {/* Quick Actions - Primary */}
@@ -270,10 +270,10 @@ export default function HomeScreen() {
                   onClick={action.action}
                   className="flex flex-col items-center gap-1.5 py-3 rounded-2xl bg-white/25 hover:bg-white/35 backdrop-blur-sm transition-all border border-white/20"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-white/40 flex items-center justify-center text-[#0A0A0A] shadow-sm">
+                  <div className="w-10 h-10 rounded-xl bg-white/40 flex items-center justify-center text-emerald-800 shadow-sm">
                     {action.icon}
                   </div>
-                  <span className="text-[10px] font-medium text-[#0A0A0A]">{action.label}</span>
+                  <span className="text-[10px] font-medium text-emerald-800">{action.label}</span>
                 </motion.button>
               ))}
             </div>
@@ -290,10 +290,10 @@ export default function HomeScreen() {
                   onClick={action.action}
                   className="flex flex-col items-center gap-1 py-2 rounded-xl hover:bg-white/15 transition-colors"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-white/25 flex items-center justify-center text-[#0A0A0A]/70 backdrop-blur-sm">
+                  <div className="w-8 h-8 rounded-lg bg-white/25 flex items-center justify-center text-emerald-700/70 backdrop-blur-sm">
                     {action.icon}
                   </div>
-                  <span className="text-[9px] text-[#0A0A0A]/60">{action.label}</span>
+                  <span className="text-[9px] text-emerald-600/60">{action.label}</span>
                 </motion.button>
               ))}
             </div>
@@ -314,11 +314,11 @@ export default function HomeScreen() {
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
               <Target className="w-4 h-4 text-white" />
             </div>
-            <p className="text-xs text-[#0A0A0A]/50">Financial Health</p>
+            <p className="text-xs text-emerald-600/50">Financial Health</p>
           </div>
           <div className="flex items-end gap-2">
-            <span className="text-3xl font-semibold text-[#0A0A0A]">{financialHealth}</span>
-            <span className="text-sm text-[#0A0A0A]/40 mb-1">/100</span>
+            <span className="text-3xl font-semibold text-emerald-800">{financialHealth}</span>
+            <span className="text-sm text-emerald-600/40 mb-1">/100</span>
           </div>
           <div className="mt-2 h-2 bg-white/30 rounded-full overflow-hidden">
             <motion.div
@@ -337,13 +337,13 @@ export default function HomeScreen() {
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
               <Wallet className="w-4 h-4 text-white" />
             </div>
-            <p className="text-xs text-[#0A0A0A]/50">Weekly Spent</p>
+            <p className="text-xs text-emerald-600/50">Weekly Spent</p>
           </div>
           <div className="flex items-end gap-2">
-            <span className="text-3xl font-semibold text-[#0A0A0A]">$1,245</span>
+            <span className="text-3xl font-semibold text-emerald-800">$1,245</span>
             <span className="text-sm text-emerald-500 mb-1">-8%</span>
           </div>
-          <p className="text-[10px] text-[#0A0A0A]/40 mt-1">$155 less than last week</p>
+          <p className="text-[10px] text-emerald-600/40 mt-1">$155 less than last week</p>
         </GlassCard>
       </motion.div>
 
@@ -359,14 +359,14 @@ export default function HomeScreen() {
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-400 to-purple-500 flex items-center justify-center">
                 <LineChart className="w-4 h-4 text-white" />
               </div>
-              <p className="text-sm font-medium text-[#0A0A0A]">Spending Categories</p>
+              <p className="text-sm font-medium text-emerald-800">Spending Categories</p>
             </div>
-            <span className="text-xs text-[#0A0A0A]/40">This month</span>
+            <span className="text-xs text-emerald-600/40">This month</span>
           </div>
           <div className="space-y-3">
             {savingsData.map((item, i) => (
               <div key={i} className="flex items-center gap-3">
-                <span className="text-xs text-[#0A0A0A]/50 w-16">{item.label}</span>
+                <span className="text-xs text-emerald-600/50 w-16">{item.label}</span>
                 <div className="flex-1 h-2.5 bg-white/20 rounded-full overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
@@ -380,7 +380,7 @@ export default function HomeScreen() {
                     }}
                   />
                 </div>
-                <span className="text-xs font-medium text-[#0A0A0A] w-10 text-right">{item.value}%</span>
+                <span className="text-xs font-medium text-emerald-800 w-10 text-right">{item.value}%</span>
               </div>
             ))}
           </div>
@@ -400,8 +400,8 @@ export default function HomeScreen() {
               <PiggyBank className="w-6 h-6 text-white" />
             </div>
             <div>
-              <p className="text-xs text-[#0A0A0A]/50">Savings</p>
-              <p className="text-lg font-semibold text-[#0A0A0A]">$15,000</p>
+              <p className="text-xs text-emerald-600/50">Savings</p>
+              <p className="text-lg font-semibold text-emerald-800">$15,000</p>
             </div>
           </div>
           <div className="h-1.5 bg-white/20 rounded-full overflow-hidden">
@@ -412,7 +412,7 @@ export default function HomeScreen() {
               className="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full"
             />
           </div>
-          <p className="text-[10px] text-[#0A0A0A]/40 mt-1">75% of monthly goal</p>
+          <p className="text-[10px] text-emerald-600/40 mt-1">75% of monthly goal</p>
         </GlassCard>
 
         <GlassCard className="p-4 cursor-pointer card-hover" onClick={() => navigate('/app/accounts')}>
@@ -421,8 +421,8 @@ export default function HomeScreen() {
               <Shield className="w-6 h-6 text-white" />
             </div>
             <div>
-              <p className="text-xs text-[#0A0A0A]/50">Insurance</p>
-              <p className="text-lg font-semibold text-[#0A0A0A]">Protected</p>
+              <p className="text-xs text-emerald-600/50">Insurance</p>
+              <p className="text-lg font-semibold text-emerald-800">Protected</p>
             </div>
           </div>
           <div className="flex items-center gap-1">
@@ -430,7 +430,7 @@ export default function HomeScreen() {
               <div key={i} className="w-6 h-1.5 rounded-full bg-gradient-to-r from-violet-400 to-purple-500" />
             ))}
           </div>
-          <p className="text-[10px] text-[#0A0A0A]/40 mt-1">All assets covered</p>
+          <p className="text-[10px] text-emerald-600/40 mt-1">All assets covered</p>
         </GlassCard>
       </motion.div>
 
@@ -441,11 +441,11 @@ export default function HomeScreen() {
         transition={{ delay: 0.6 }}
       >
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-lg font-medium text-[#0A0A0A] flex items-center gap-2">
+          <h2 className="text-lg font-medium text-emerald-800 flex items-center gap-2">
             <Zap className="w-4 h-4 text-amber-500" />
             Multi-Currency
           </h2>
-          <button className="text-sm text-[#0A0A0A]/50 hover:text-[#0A0A0A]">Manage</button>
+          <button className="text-sm text-emerald-600/50 hover:text-emerald-800">Manage</button>
         </div>
         <div className="flex gap-3 overflow-x-auto scrollbar-hide pb-1 -mx-5 px-5">
           {currencyRates.map((rate, i) => (
@@ -457,12 +457,12 @@ export default function HomeScreen() {
               whileTap={{ scale: 0.97 }}
               onClick={() => setSelectedCurrency(rate.code)}
               className={`flex-shrink-0 glass-card px-4 py-3 min-w-[110px] text-left transition-all ${
-                selectedCurrency === rate.code ? 'ring-2 ring-[#A8E6CF] shadow-lg' : ''
+                selectedCurrency === rate.code ? 'ring-2 ring-emerald-400 shadow-lg' : ''
               }`}
             >
-              <p className="text-xs text-[#0A0A0A]/50">{rate.name}</p>
-              <p className="text-lg font-medium text-[#0A0A0A]">{rate.code}</p>
-              <p className="text-sm text-[#0A0A0A]/70 flex items-center gap-1">
+              <p className="text-xs text-emerald-600/50">{rate.name}</p>
+              <p className="text-lg font-medium text-emerald-800">{rate.code}</p>
+              <p className="text-sm text-emerald-700/70 flex items-center gap-1">
                 {rate.change > 0 ? (
                   <TrendingUp className="w-3 h-3 text-emerald-500" />
                 ) : (
@@ -482,7 +482,7 @@ export default function HomeScreen() {
             <div className="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center mb-1 shadow-lg">
               <Plus className="w-4 h-4 text-white" />
             </div>
-            <span className="text-xs text-[#0A0A0A]/50">Add</span>
+            <span className="text-xs text-emerald-600/50">Add</span>
           </motion.button>
         </div>
       </motion.div>
@@ -495,12 +495,12 @@ export default function HomeScreen() {
         className="pb-6"
       >
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-lg font-medium text-[#0A0A0A] flex items-center gap-2">
+          <h2 className="text-lg font-medium text-emerald-800 flex items-center gap-2">
             Recent Activity
           </h2>
           <button
             onClick={() => navigate('/app/transfer')}
-            className="text-sm text-[#0A0A0A]/50 hover:text-[#0A0A0A] flex items-center gap-1 group"
+            className="text-sm text-emerald-600/50 hover:text-emerald-800 flex items-center gap-1 group"
           >
             See All
             <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -531,10 +531,10 @@ export default function HomeScreen() {
                 )}
               </motion.div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-[#0A0A0A] truncate group-hover:text-[#0A0A0A]/80">
+                <p className="text-sm font-medium text-emerald-800 truncate group-hover:text-emerald-800/80">
                   {txn.recipientName || txn.description}
                 </p>
-                <p className="text-xs text-[#0A0A0A]/40">{txn.description}</p>
+                <p className="text-xs text-emerald-600/40">{txn.description}</p>
               </div>
               <div className="text-right">
                 <p className={`text-sm font-semibold ${

@@ -91,12 +91,12 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-[#0A0A0A]">User Management</h1>
-          <p className="text-sm text-[#0A0A0A]/50">{filteredUsers.length} users found</p>
+          <h1 className="text-2xl font-semibold text-emerald-800">User Management</h1>
+          <p className="text-sm text-emerald-800/50">{filteredUsers.length} users found</p>
         </div>
         <div className="flex gap-3">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0A0A0A]/30" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-800/30" />
             <input
               type="text"
               value={localSearch}
@@ -109,7 +109,7 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
             onClick={() => setShowFilters(!showFilters)}
             className={cn(
               'w-10 h-10 rounded-xl flex items-center justify-center transition-colors',
-              showFilters ? 'bg-[#0A0A0A] text-white' : 'glass-button'
+              showFilters ? 'bg-emerald-800 text-white' : 'glass-button'
             )}
           >
             <Filter className="w-4 h-4" />
@@ -128,7 +128,7 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
           >
             <GlassCard className="p-4 flex flex-wrap gap-4">
               <div>
-                <label className="text-xs text-[#0A0A0A]/50 mb-1 block">Status</label>
+                <label className="text-xs text-emerald-800/50 mb-1 block">Status</label>
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
@@ -142,7 +142,7 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
                 </select>
               </div>
               <div>
-                <label className="text-xs text-[#0A0A0A]/50 mb-1 block">KYC</label>
+                <label className="text-xs text-emerald-800/50 mb-1 block">KYC</label>
                 <select
                   value={kycFilter}
                   onChange={(e) => setKycFilter(e.target.value)}
@@ -164,14 +164,14 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-white/20">
-                <th className="text-left text-xs font-medium text-[#0A0A0A]/50 uppercase tracking-wider px-4 py-3">User</th>
-                <th className="text-left text-xs font-medium text-[#0A0A0A]/50 uppercase tracking-wider px-4 py-3">Contact</th>
-                <th className="text-left text-xs font-medium text-[#0A0A0A]/50 uppercase tracking-wider px-4 py-3">Balance</th>
-                <th className="text-left text-xs font-medium text-[#0A0A0A]/50 uppercase tracking-wider px-4 py-3">Status</th>
-                <th className="text-left text-xs font-medium text-[#0A0A0A]/50 uppercase tracking-wider px-4 py-3">KYC</th>
-                <th className="text-left text-xs font-medium text-[#0A0A0A]/50 uppercase tracking-wider px-4 py-3">Tier</th>
-                <th className="text-left text-xs font-medium text-[#0A0A0A]/50 uppercase tracking-wider px-4 py-3">Actions</th>
+              <tr className="border-b border-emerald-200/20">
+                <th className="text-left text-xs font-medium text-emerald-800/50 uppercase tracking-wider px-4 py-3">User</th>
+                <th className="text-left text-xs font-medium text-emerald-800/50 uppercase tracking-wider px-4 py-3">Contact</th>
+                <th className="text-left text-xs font-medium text-emerald-800/50 uppercase tracking-wider px-4 py-3">Balance</th>
+                <th className="text-left text-xs font-medium text-emerald-800/50 uppercase tracking-wider px-4 py-3">Status</th>
+                <th className="text-left text-xs font-medium text-emerald-800/50 uppercase tracking-wider px-4 py-3">KYC</th>
+                <th className="text-left text-xs font-medium text-emerald-800/50 uppercase tracking-wider px-4 py-3">Tier</th>
+                <th className="text-left text-xs font-medium text-emerald-800/50 uppercase tracking-wider px-4 py-3">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10">
@@ -192,20 +192,20 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
                         )}
                       </div>
                       <div>
-                        <p className="text-sm font-medium text-[#0A0A0A]">{u.fullName}</p>
-                        <p className="text-xs text-[#0A0A0A]/40">ID: {u.id}</p>
+                        <p className="text-sm font-medium text-emerald-800">{u.fullName}</p>
+                        <p className="text-xs text-emerald-800/40">ID: {u.id}</p>
                       </div>
                     </div>
                   </td>
                   <td className="px-4 py-3">
-                    <p className="text-sm text-[#0A0A0A]">{u.email}</p>
-                    <p className="text-xs text-[#0A0A0A]/40">{u.phone}</p>
+                    <p className="text-sm text-emerald-800">{u.email}</p>
+                    <p className="text-xs text-emerald-800/40">{u.phone}</p>
                   </td>
                   <td className="px-4 py-3">
-                    <p className="text-sm font-medium text-[#0A0A0A]">
+                    <p className="text-sm font-medium text-emerald-800">
                       ${u.balanceUsd.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                     </p>
-                    <p className="text-xs text-[#0A0A0A]/40">{u.balanceBtc} BTC</p>
+                    <p className="text-xs text-emerald-800/40">{u.balanceBtc} BTC</p>
                   </td>
                   <td className="px-4 py-3">
                     <GlassBadge
@@ -224,15 +224,15 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
                     </GlassBadge>
                   </td>
                   <td className="px-4 py-3">
-                    <span className="text-sm text-[#0A0A0A]/70 capitalize">{u.tier}</span>
+                    <span className="text-sm text-emerald-800/70 capitalize">{u.tier}</span>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1">
                       <button onClick={() => openModal('view', u.id)} className="w-8 h-8 rounded-lg hover:bg-white/30 flex items-center justify-center" title="View">
-                        <Eye className="w-4 h-4 text-[#0A0A0A]/50" />
+                        <Eye className="w-4 h-4 text-emerald-800/50" />
                       </button>
                       <button onClick={() => openModal('edit', u.id)} className="w-8 h-8 rounded-lg hover:bg-white/30 flex items-center justify-center" title="Edit">
-                        <Edit3 className="w-4 h-4 text-[#0A0A0A]/50" />
+                        <Edit3 className="w-4 h-4 text-emerald-800/50" />
                       </button>
                       <button onClick={() => openModal('addFunds', u.id)} className="w-8 h-8 rounded-lg hover:bg-[#2ECC71]/10 flex items-center justify-center" title="Add Funds">
                         <DollarSign className="w-4 h-4 text-[#2ECC71]" />
@@ -279,7 +279,7 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
               {modalType === 'view' && (
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-xl font-semibold text-[#0A0A0A]">User Profile</h2>
+                    <h2 className="text-xl font-semibold text-emerald-800">User Profile</h2>
                     <button onClick={() => setModalType(null)} className="w-8 h-8 rounded-lg hover:bg-white/30 flex items-center justify-center">
                       <X className="w-5 h-5" />
                     </button>
@@ -287,8 +287,8 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
                   <div className="flex items-center gap-4 mb-6">
                     <img src={user.avatar} alt="" className="w-16 h-16 rounded-full" />
                     <div>
-                      <h3 className="text-lg font-medium text-[#0A0A0A]">{user.fullName}</h3>
-                      <p className="text-sm text-[#0A0A0A]/50">{user.email}</p>
+                      <h3 className="text-lg font-medium text-emerald-800">{user.fullName}</h3>
+                      <p className="text-sm text-emerald-800/50">{user.email}</p>
                       <div className="flex gap-2 mt-1">
                         <GlassBadge variant="mint" size="sm">{user.tier}</GlassBadge>
                         <GlassBadge variant={user.accountStatus === 'active' ? 'green' : 'red'} size="sm">{user.accountStatus}</GlassBadge>
@@ -296,16 +296,16 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-3 mb-6">
-                    <GlassCard className="p-3 text-center"><p className="text-lg font-medium">${user.balanceUsd.toLocaleString()}</p><p className="text-xs text-[#0A0A0A]/40">USD Balance</p></GlassCard>
-                    <GlassCard className="p-3 text-center"><p className="text-lg font-medium">{user.balanceBtc}</p><p className="text-xs text-[#0A0A0A]/40">BTC Balance</p></GlassCard>
-                    <GlassCard className="p-3 text-center"><p className="text-lg font-medium">${user.dailyLimit.toLocaleString()}</p><p className="text-xs text-[#0A0A0A]/40">Daily Limit</p></GlassCard>
-                    <GlassCard className="p-3 text-center"><p className="text-lg font-medium">{user.isOnline ? 'Online' : 'Offline'}</p><p className="text-xs text-[#0A0A0A]/40">Status</p></GlassCard>
+                    <GlassCard className="p-3 text-center"><p className="text-lg font-medium">${user.balanceUsd.toLocaleString()}</p><p className="text-xs text-emerald-800/40">USD Balance</p></GlassCard>
+                    <GlassCard className="p-3 text-center"><p className="text-lg font-medium">{user.balanceBtc}</p><p className="text-xs text-emerald-800/40">BTC Balance</p></GlassCard>
+                    <GlassCard className="p-3 text-center"><p className="text-lg font-medium">${user.dailyLimit.toLocaleString()}</p><p className="text-xs text-emerald-800/40">Daily Limit</p></GlassCard>
+                    <GlassCard className="p-3 text-center"><p className="text-lg font-medium">{user.isOnline ? 'Online' : 'Offline'}</p><p className="text-xs text-emerald-800/40">Status</p></GlassCard>
                   </div>
-                  <h4 className="font-medium text-[#0A0A0A] mb-3">Recent Transactions</h4>
+                  <h4 className="font-medium text-emerald-800 mb-3">Recent Transactions</h4>
                   <div className="space-y-2 max-h-48 overflow-y-auto">
                     {userTransactions.map((t) => (
                       <div key={t.id} className="flex items-center justify-between p-2 rounded-lg bg-white/30">
-                        <span className="text-sm text-[#0A0A0A]">{t.description}</span>
+                        <span className="text-sm text-emerald-800">{t.description}</span>
                         <span className={`text-sm font-medium ${t.amount > 0 ? 'text-[#2ECC71]' : 'text-[#FF6B6B]'}`}>
                           {t.amount > 0 ? '+' : ''}${Math.abs(t.amount).toLocaleString()}
                         </span>
@@ -324,7 +324,7 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
               {modalType === 'edit' && (
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-xl font-semibold text-[#0A0A0A]">Edit User</h2>
+                    <h2 className="text-xl font-semibold text-emerald-800">Edit User</h2>
                     <button onClick={() => setModalType(null)} className="w-8 h-8 rounded-lg hover:bg-white/30 flex items-center justify-center">
                       <X className="w-5 h-5" />
                     </button>
@@ -337,7 +337,7 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
                       { key: 'address', label: 'Address' },
                     ].map((field) => (
                       <div key={field.key}>
-                        <label className="text-xs text-[#0A0A0A]/50 mb-1 block">{field.label}</label>
+                        <label className="text-xs text-emerald-800/50 mb-1 block">{field.label}</label>
                         <input
                           type="text"
                           value={editForm[field.key] || ''}
@@ -353,7 +353,7 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
                         { key: 'monthlyLimit', label: 'Monthly' },
                       ].map((field) => (
                         <div key={field.key}>
-                          <label className="text-xs text-[#0A0A0A]/50 mb-1 block">{field.label}</label>
+                          <label className="text-xs text-emerald-800/50 mb-1 block">{field.label}</label>
                           <input
                             type="number"
                             value={editForm[field.key] || ''}
@@ -364,7 +364,7 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
                       ))}
                     </div>
                     <div>
-                      <label className="text-xs text-[#0A0A0A]/50 mb-1 block">Account Tier</label>
+                      <label className="text-xs text-emerald-800/50 mb-1 block">Account Tier</label>
                       <select
                         value={editForm.tier || ''}
                         onChange={(e) => setEditForm({ ...editForm, tier: e.target.value })}
@@ -386,7 +386,7 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
               {modalType === 'addFunds' && (
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-xl font-semibold text-[#0A0A0A]">Add Funds</h2>
+                    <h2 className="text-xl font-semibold text-emerald-800">Add Funds</h2>
                     <button onClick={() => setModalType(null)} className="w-8 h-8 rounded-lg hover:bg-white/30 flex items-center justify-center">
                       <X className="w-5 h-5" />
                     </button>
@@ -394,13 +394,13 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
                   <div className="flex items-center gap-3 mb-6 p-3 rounded-xl bg-white/30">
                     <img src={user.avatar} alt="" className="w-10 h-10 rounded-full" />
                     <div>
-                      <p className="text-sm font-medium text-[#0A0A0A]">{user.fullName}</p>
-                      <p className="text-xs text-[#0A0A0A]/40">Current: ${user.balanceUsd.toLocaleString()}</p>
+                      <p className="text-sm font-medium text-emerald-800">{user.fullName}</p>
+                      <p className="text-xs text-emerald-800/40">Current: ${user.balanceUsd.toLocaleString()}</p>
                     </div>
                   </div>
                   <div className="space-y-4">
                     <div>
-                      <label className="text-xs text-[#0A0A0A]/50 mb-1 block">Amount</label>
+                      <label className="text-xs text-emerald-800/50 mb-1 block">Amount</label>
                       <input
                         type="number"
                         value={fundAmount}
@@ -410,7 +410,7 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
                       />
                     </div>
                     <div>
-                      <label className="text-xs text-[#0A0A0A]/50 mb-1 block">Currency</label>
+                      <label className="text-xs text-emerald-800/50 mb-1 block">Currency</label>
                       <select
                         value={fundCurrency}
                         onChange={(e) => setFundCurrency(e.target.value)}
@@ -423,7 +423,7 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
                       </select>
                     </div>
                     <div>
-                      <label className="text-xs text-[#0A0A0A]/50 mb-1 block">Note / Reference</label>
+                      <label className="text-xs text-emerald-800/50 mb-1 block">Note / Reference</label>
                       <input
                         type="text"
                         value={fundNote}
@@ -443,7 +443,7 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
               {modalType === 'debit' && (
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-xl font-semibold text-[#0A0A0A]">Debit User</h2>
+                    <h2 className="text-xl font-semibold text-emerald-800">Debit User</h2>
                     <button onClick={() => setModalType(null)} className="w-8 h-8 rounded-lg hover:bg-white/30 flex items-center justify-center">
                       <X className="w-5 h-5" />
                     </button>
@@ -451,13 +451,13 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
                   <div className="flex items-center gap-3 mb-6 p-3 rounded-xl bg-white/30">
                     <img src={user.avatar} alt="" className="w-10 h-10 rounded-full" />
                     <div>
-                      <p className="text-sm font-medium text-[#0A0A0A]">{user.fullName}</p>
-                      <p className="text-xs text-[#0A0A0A]/40">Available: ${user.balanceUsd.toLocaleString()}</p>
+                      <p className="text-sm font-medium text-emerald-800">{user.fullName}</p>
+                      <p className="text-xs text-emerald-800/40">Available: ${user.balanceUsd.toLocaleString()}</p>
                     </div>
                   </div>
                   <div className="space-y-4">
                     <div>
-                      <label className="text-xs text-[#0A0A0A]/50 mb-1 block">Amount (max ${user.balanceUsd.toLocaleString()})</label>
+                      <label className="text-xs text-emerald-800/50 mb-1 block">Amount (max ${user.balanceUsd.toLocaleString()})</label>
                       <input
                         type="number"
                         value={fundAmount}
@@ -468,7 +468,7 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
                       />
                     </div>
                     <div>
-                      <label className="text-xs text-[#0A0A0A]/50 mb-1 block">Currency</label>
+                      <label className="text-xs text-emerald-800/50 mb-1 block">Currency</label>
                       <select
                         value={fundCurrency}
                         onChange={(e) => setFundCurrency(e.target.value)}
@@ -481,7 +481,7 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
                       </select>
                     </div>
                     <div>
-                      <label className="text-xs text-[#0A0A0A]/50 mb-1 block">Reason</label>
+                      <label className="text-xs text-emerald-800/50 mb-1 block">Reason</label>
                       <input
                         type="text"
                         value={debitReason}
@@ -517,8 +517,8 @@ export default function UserManagement({ searchQuery: propSearchQuery }: UserMan
                   <div className="flex items-center gap-3 mb-6 p-4 rounded-xl bg-[#FF6B6B]/10">
                     <AlertTriangle className="w-8 h-8 text-[#FF6B6B]" />
                     <div>
-                      <p className="text-sm font-medium text-[#0A0A0A]">You are about to suspend {user.fullName}</p>
-                      <p className="text-xs text-[#0A0A0A]/50">All outgoing transactions will be blocked.</p>
+                      <p className="text-sm font-medium text-emerald-800">You are about to suspend {user.fullName}</p>
+                      <p className="text-xs text-emerald-800/50">All outgoing transactions will be blocked.</p>
                     </div>
                   </div>
                   <div className="flex gap-3">

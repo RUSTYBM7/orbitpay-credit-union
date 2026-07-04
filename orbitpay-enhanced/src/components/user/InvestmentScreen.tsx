@@ -108,11 +108,11 @@ export default function InvestmentScreen() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-medium text-[#0A0A0A]">Investments</h1>
-          <p className="text-sm text-[#0A0A0A]/50">Grow your wealth smartly</p>
+          <h1 className="text-2xl font-medium text-emerald-800">Investments</h1>
+          <p className="text-sm text-emerald-800/50">Grow your wealth smartly</p>
         </div>
         <button className="p-2 rounded-full bg-white/50">
-          <FileText className="w-5 h-5 text-[#0A0A0A]/60" />
+          <FileText className="w-5 h-5 text-emerald-800/60" />
         </button>
       </div>
 
@@ -146,7 +146,7 @@ export default function InvestmentScreen() {
                 currentInsightData.color === 'violet' ? 'text-violet-500' :
                 'text-cyan-500'
               }`} />
-              <p className="text-sm text-[#0A0A0A]/80 flex-1">
+              <p className="text-sm text-emerald-800/80 flex-1">
                 {aiTypingText}
                 <motion.span
                   animate={{ opacity: [1, 0, 1] }}
@@ -173,8 +173,8 @@ export default function InvestmentScreen() {
             onClick={() => setActiveTab(tab.id as typeof activeTab)}
             className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-full text-sm font-medium transition-all ${
               activeTab === tab.id
-                ? 'bg-[#0A0A0A] text-white'
-                : 'text-[#0A0A0A]/60'
+                ? 'bg-emerald-800 text-white'
+                : 'text-emerald-800/60'
             }`}
           >
             <tab.icon className="w-4 h-4" />
@@ -190,8 +190,8 @@ export default function InvestmentScreen() {
       <GlassCard className="p-5">
         <div className="flex items-center gap-2 mb-3">
           <Target className="w-5 h-5 text-[#A8E6CF]" />
-          <h3 className="font-medium text-[#0A0A0A]">Risk Profile</h3>
-          <span className="ml-auto text-xs text-[#0A0A0A]/40">AI Optimized</span>
+          <h3 className="font-medium text-emerald-800">Risk Profile</h3>
+          <span className="ml-auto text-xs text-emerald-800/40">AI Optimized</span>
         </div>
         <div className="flex gap-2">
           {(['conservative', 'moderate', 'aggressive'] as const).map((risk) => (
@@ -200,8 +200,8 @@ export default function InvestmentScreen() {
               onClick={() => setRiskProfile(risk)}
               className={`flex-1 py-2 px-3 rounded-xl text-xs font-medium transition-all ${
                 riskProfile === risk
-                  ? 'bg-[#A8E6CF] text-[#0A0A0A]'
-                  : 'bg-[#F7F9F4] text-[#0A0A0A]/40'
+                  ? 'bg-[#A8E6CF] text-emerald-800'
+                  : 'bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 text-emerald-800/40'
               }`}
             >
               {risk.charAt(0).toUpperCase() + risk.slice(1)}
@@ -222,26 +222,26 @@ export default function InvestmentScreen() {
               <TrendingUp className="w-3 h-3" /> +${earnings}/week
             </GlassBadge>
           </div>
-          <p className="text-sm text-[#0A0A0A]/50 mb-1">You have earned</p>
+          <p className="text-sm text-emerald-800/50 mb-1">You have earned</p>
           <motion.h2
             key={earnings}
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
-            className="text-4xl font-light text-[#0A0A0A] mb-3"
+            className="text-4xl font-light text-emerald-800 mb-3"
           >
             ${earnings.toFixed(2)}
           </motion.h2>
           <div className="flex items-center gap-4">
             <div>
-              <p className="text-xs text-[#0A0A0A]/40">Total Invested</p>
-              <p className="text-lg font-medium text-[#0A0A0A]">${totalInvested.toLocaleString()}</p>
+              <p className="text-xs text-emerald-800/40">Total Invested</p>
+              <p className="text-lg font-medium text-emerald-800">${totalInvested.toLocaleString()}</p>
             </div>
             <div>
-              <p className="text-xs text-[#0A0A0A]/40">Current Value</p>
+              <p className="text-xs text-emerald-800/40">Current Value</p>
               <p className="text-lg font-medium text-[#2ECC71]">${currentValue.toLocaleString()}</p>
             </div>
             <div>
-              <p className="text-xs text-[#0A0A0A]/40">Return</p>
+              <p className="text-xs text-emerald-800/40">Return</p>
               <p className="text-lg font-medium text-[#2ECC71]">+{returnPercent}%</p>
             </div>
           </div>
@@ -252,7 +252,7 @@ export default function InvestmentScreen() {
       <GlassCard className="p-5">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <h3 className="font-medium text-[#0A0A0A]">Performance</h3>
+            <h3 className="font-medium text-emerald-800">Performance</h3>
             <span className="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs rounded-full">+12.5%</span>
           </div>
           <div className="flex gap-1">
@@ -262,8 +262,8 @@ export default function InvestmentScreen() {
                 onClick={() => setTimeRange(range)}
                 className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
                   timeRange === range
-                    ? 'bg-[#0A0A0A] text-white'
-                    : 'text-[#0A0A0A]/40 hover:text-[#0A0A0A]/70'
+                    ? 'bg-emerald-800 text-white'
+                    : 'text-emerald-800/40 hover:text-emerald-800/70'
                 }`}
               >
                 {range}
@@ -315,9 +315,9 @@ export default function InvestmentScreen() {
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <DollarSign className="w-5 h-5 text-[#A8E6CF]" />
-              <span className="font-medium text-[#0A0A0A]">One-Time Investment</span>
+              <span className="font-medium text-emerald-800">One-Time Investment</span>
             </div>
-            <span className="text-lg font-medium text-[#0A0A0A]">${oneTimeAmount.toLocaleString()}</span>
+            <span className="text-lg font-medium text-emerald-800">${oneTimeAmount.toLocaleString()}</span>
           </div>
           <input
             type="range"
@@ -332,8 +332,8 @@ export default function InvestmentScreen() {
             }}
           />
           <div className="flex justify-between mt-1">
-            <span className="text-xs text-[#0A0A0A]/30">$100</span>
-            <span className="text-xs text-[#0A0A0A]/30">$50,000</span>
+            <span className="text-xs text-emerald-800/30">$100</span>
+            <span className="text-xs text-emerald-800/30">$50,000</span>
           </div>
         </GlassCard>
 
@@ -341,9 +341,9 @@ export default function InvestmentScreen() {
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <Calendar className="w-5 h-5 text-[#DDA0DD]" />
-              <span className="font-medium text-[#0A0A0A]">Monthly Investment</span>
+              <span className="font-medium text-emerald-800">Monthly Investment</span>
             </div>
-            <span className="text-lg font-medium text-[#0A0A0A]">${monthlyAmount}</span>
+            <span className="text-lg font-medium text-emerald-800">${monthlyAmount}</span>
           </div>
           <input
             type="range"
@@ -358,8 +358,8 @@ export default function InvestmentScreen() {
             }}
           />
           <div className="flex justify-between mt-1">
-            <span className="text-xs text-[#0A0A0A]/30">$50</span>
-            <span className="text-xs text-[#0A0A0A]/30">$5,000</span>
+            <span className="text-xs text-emerald-800/30">$50</span>
+            <span className="text-xs text-emerald-800/30">$5,000</span>
           </div>
         </GlassCard>
       </div>
@@ -367,7 +367,7 @@ export default function InvestmentScreen() {
       {/* Projected Returns */}
       <GlassCard className="p-5">
         <div className="flex items-center gap-2 mb-3">
-          <h3 className="font-medium text-[#0A0A0A]">Projected Returns (5 Years)</h3>
+          <h3 className="font-medium text-emerald-800">Projected Returns (5 Years)</h3>
           <span className="px-2 py-0.5 bg-cyan-100 text-cyan-700 text-xs rounded-full">AI Optimized</span>
         </div>
         <div className="space-y-2">
@@ -377,7 +377,7 @@ export default function InvestmentScreen() {
             { year: '5 Years', value: oneTimeAmount + monthlyAmount * 60 + 7200 },
           ].map((proj) => (
             <div key={proj.year} className="flex justify-between items-center py-2 border-b border-white/10 last:border-0">
-              <span className="text-sm text-[#0A0A0A]/60">{proj.year}</span>
+              <span className="text-sm text-emerald-800/60">{proj.year}</span>
               <span className="text-sm font-medium text-[#2ECC71]">
                 ${proj.value.toLocaleString()}
               </span>
@@ -390,8 +390,8 @@ export default function InvestmentScreen() {
       <GlassCard className="p-5">
         <div className="flex items-center gap-2 mb-4">
           <PieChart className="w-5 h-5 text-[#DDA0DD]" />
-          <h3 className="font-medium text-[#0A0A0A]">Asset Allocation</h3>
-          <span className="ml-auto text-xs text-[#0A0A0A]/40">AI Balanced</span>
+          <h3 className="font-medium text-emerald-800">Asset Allocation</h3>
+          <span className="ml-auto text-xs text-emerald-800/40">AI Balanced</span>
         </div>
         <div className="flex items-center gap-4">
           <div className="relative w-24 h-24">
@@ -434,9 +434,9 @@ export default function InvestmentScreen() {
               >
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
-                  <span className="text-sm text-[#0A0A0A]">{item.name}</span>
+                  <span className="text-sm text-emerald-800">{item.name}</span>
                 </div>
-                <span className="text-sm font-medium text-[#0A0A0A]">{item.value}%</span>
+                <span className="text-sm font-medium text-emerald-800">{item.value}%</span>
               </motion.div>
             ))}
           </div>
@@ -458,22 +458,22 @@ export default function InvestmentScreen() {
       {/* Products Tab */}
       {activeTab === 'products' && (
         <div className="space-y-4 pb-6">
-          <h3 className="font-medium text-[#0A0A0A]">Investment Products</h3>
+          <h3 className="font-medium text-emerald-800">Investment Products</h3>
           {investmentProducts.map((product) => (
             <GlassCard key={product.id} className="p-4">
               <div className="flex items-center justify-between mb-3">
-                <h4 className="font-medium text-[#0A0A0A]">{product.name}</h4>
+                <h4 className="font-medium text-emerald-800">{product.name}</h4>
                 <GlassBadge variant={product.risk === 'High' ? 'red' : product.risk === 'Medium' ? 'yellow' : 'green'} size="sm">
                   {product.risk} Risk
                 </GlassBadge>
               </div>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-sm text-[#0A0A0A]/50">Expected Return</span>
+                <span className="text-sm text-emerald-800/50">Expected Return</span>
                 <span className="text-lg font-medium text-[#2ECC71]">{product.return}</span>
               </div>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-sm text-[#0A0A0A]/50">Minimum Investment</span>
-                <span className="text-sm font-medium text-[#0A0A0A]">${product.min}</span>
+                <span className="text-sm text-emerald-800/50">Minimum Investment</span>
+                <span className="text-sm font-medium text-emerald-800">${product.min}</span>
               </div>
               <GlassButton fullWidth size="sm" className="rounded-xl">
                 Invest Now
@@ -486,13 +486,13 @@ export default function InvestmentScreen() {
       {/* History Tab */}
       {activeTab === 'history' && (
         <div className="space-y-4 pb-6">
-          <h3 className="font-medium text-[#0A0A0A]">Investment History</h3>
+          <h3 className="font-medium text-emerald-800">Investment History</h3>
           {investmentHistory.map((item) => (
             <GlassCard key={item.id} className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="font-medium text-[#0A0A0A]">{item.type}</p>
-                  <p className="text-xs text-[#0A0A0A]/50">{item.date}</p>
+                  <p className="font-medium text-emerald-800">{item.type}</p>
+                  <p className="text-xs text-emerald-800/50">{item.date}</p>
                 </div>
                 <div className="text-right">
                   <p className={`font-medium ${item.type === 'Withdrawal' ? 'text-[#FF6B6B]' : 'text-[#2ECC71]'}`}>

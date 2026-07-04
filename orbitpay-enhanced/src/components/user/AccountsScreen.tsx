@@ -73,13 +73,13 @@ export default function AccountsScreen() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#0A0A0A]">My Accounts</h1>
-          <p className="text-sm text-[#0A0A0A]/50">Manage your finances</p>
+          <h1 className="text-2xl font-bold text-emerald-800">My Accounts</h1>
+          <p className="text-sm text-emerald-800/50">Manage your finances</p>
         </div>
         <motion.button
           whileTap={{ scale: 0.95 }}
           onClick={() => setShowCreateModal(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-[#0A0A0A] text-white rounded-full text-sm font-medium"
+          className="flex items-center gap-2 px-4 py-2 bg-emerald-800 text-white rounded-full text-sm font-medium"
         >
           <Plus className="w-4 h-4" />
           New Account
@@ -116,7 +116,7 @@ export default function AccountsScreen() {
                 currentInsightData.color === 'cyan' ? 'text-cyan-500' :
                 'text-violet-500'
               }`} />
-              <p className="text-sm text-[#0A0A0A]/80 flex-1">
+              <p className="text-sm text-emerald-800/80 flex-1">
                 {aiTypingText}
                 <motion.span
                   animate={{ opacity: [1, 0, 1] }}
@@ -140,7 +140,7 @@ export default function AccountsScreen() {
 
         <div className="relative z-10">
           <div className="flex items-center justify-between mb-4">
-            <p className="text-sm text-[#0A0A0A]/60">Total Balance</p>
+            <p className="text-sm text-emerald-800/60">Total Balance</p>
             <button
               onClick={() => setShowBalance(!showBalance)}
               className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"
@@ -153,19 +153,19 @@ export default function AccountsScreen() {
             key={totalBalance}
             initial={{ scale: 1.05 }}
             animate={{ scale: 1 }}
-            className="text-4xl font-bold text-[#0A0A0A] mb-4"
+            className="text-4xl font-bold text-emerald-800 mb-4"
           >
             {showBalance ? `$${totalBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })}` : '••••••'}
           </motion.h2>
 
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2 px-3 py-1.5 bg-white/20 rounded-full">
-              <Building2 className="w-4 h-4 text-[#0A0A0A]/60" />
-              <span className="text-sm font-medium text-[#0A0A0A]">{checkingAccounts.length} Checking</span>
+              <Building2 className="w-4 h-4 text-emerald-800/60" />
+              <span className="text-sm font-medium text-emerald-800">{checkingAccounts.length} Checking</span>
             </div>
             <div className="flex items-center gap-2 px-3 py-1.5 bg-white/20 rounded-full">
-              <PiggyBank className="w-4 h-4 text-[#0A0A0A]/60" />
-              <span className="text-sm font-medium text-[#0A0A0A]">{savingsAccounts.length} Savings</span>
+              <PiggyBank className="w-4 h-4 text-emerald-800/60" />
+              <span className="text-sm font-medium text-emerald-800">{savingsAccounts.length} Savings</span>
             </div>
           </div>
         </div>
@@ -179,8 +179,8 @@ export default function AccountsScreen() {
             animate={{ opacity: 1 }}
             className="text-center py-12"
           >
-            <Wallet className="w-16 h-16 mx-auto text-[#0A0A0A]/20 mb-4" />
-            <p className="text-[#0A0A0A]/50 mb-4">No accounts yet</p>
+            <Wallet className="w-16 h-16 mx-auto text-emerald-800/20 mb-4" />
+            <p className="text-emerald-800/50 mb-4">No accounts yet</p>
             <GlassButton onClick={() => setShowCreateModal(true)}>
               <Plus className="w-4 h-4 mr-2" />
               Create Your First Account
@@ -209,12 +209,12 @@ export default function AccountsScreen() {
                     </motion.div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="font-medium text-[#0A0A0A]">{account.name}</h3>
+                        <h3 className="font-medium text-emerald-800">{account.name}</h3>
                         {account.isPrimary && (
                           <Star className="w-4 h-4 text-[#F4F7C0] fill-[#F4F7C0]" />
                         )}
                       </div>
-                      <p className="text-xs text-[#0A0A0A]/50 capitalize">{account.type} Account</p>
+                      <p className="text-xs text-emerald-800/50 capitalize">{account.type} Account</p>
                     </div>
                   </div>
                   <GlassBadge
@@ -226,40 +226,40 @@ export default function AccountsScreen() {
                 </div>
 
                 {/* Account Number */}
-                <div className="flex items-center justify-between p-3 bg-[#0A0A0A]/5 rounded-xl mb-4">
+                <div className="flex items-center justify-between p-3 bg-emerald-800/5 rounded-xl mb-4">
                   <div>
-                    <p className="text-xs text-[#0A0A0A]/50 mb-1">Account Number</p>
-                    <p className="text-sm font-mono text-[#0A0A0A]">
+                    <p className="text-xs text-emerald-800/50 mb-1">Account Number</p>
+                    <p className="text-sm font-mono text-emerald-800">
                       {showBalance ? formatAccountNumber(account.accountNumber) : '•••• •••• ••••'}
                     </p>
                   </div>
                   <motion.button
                     whileTap={{ scale: 0.95 }}
                     onClick={() => copyToClipboard(account.accountNumber)}
-                    className="p-2 hover:bg-[#0A0A0A]/10 rounded-lg transition-colors"
+                    className="p-2 hover:bg-emerald-800/10 rounded-lg transition-colors"
                   >
-                    <Copy className="w-4 h-4 text-[#0A0A0A]/40" />
+                    <Copy className="w-4 h-4 text-emerald-800/40" />
                   </motion.button>
                 </div>
 
                 {/* Balance and Details */}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <p className="text-xs text-[#0A0A0A]/50 mb-1">Balance</p>
-                    <p className="text-lg font-bold text-[#0A0A0A]">
+                    <p className="text-xs text-emerald-800/50 mb-1">Balance</p>
+                    <p className="text-lg font-bold text-emerald-800">
                       {showBalance ? `$${account.balance.toLocaleString('en-US', { minimumFractionDigits: 2 })}` : '••••'}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-[#0A0A0A]/50 mb-1">Interest Rate</p>
+                    <p className="text-xs text-emerald-800/50 mb-1">Interest Rate</p>
                     <p className="text-lg font-bold text-[#2ECC71]">{account.interestRate}%</p>
                   </div>
                 </div>
 
                 {/* Routing Number */}
                 <div className="mt-4 pt-4 border-t border-[#0A0A0A]/10">
-                  <p className="text-xs text-[#0A0A0A]/50">Routing Number</p>
-                  <p className="text-sm font-mono text-[#0A0A0A]/70">{account.routingNumber}</p>
+                  <p className="text-xs text-emerald-800/50">Routing Number</p>
+                  <p className="text-sm font-mono text-emerald-800/70">{account.routingNumber}</p>
                 </div>
 
                 {/* Actions */}
@@ -268,7 +268,7 @@ export default function AccountsScreen() {
                     <motion.button
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setPrimaryAccount(account.id)}
-                      className="flex-1 py-2.5 border border-[#0A0A0A]/20 rounded-xl text-sm font-medium text-[#0A0A0A]/60 hover:bg-[#0A0A0A]/5 transition-colors"
+                      className="flex-1 py-2.5 border border-[#0A0A0A]/20 rounded-xl text-sm font-medium text-emerald-800/60 hover:bg-emerald-800/5 transition-colors"
                     >
                       Set as Primary
                     </motion.button>
@@ -276,7 +276,7 @@ export default function AccountsScreen() {
                   <motion.button
                     whileTap={{ scale: 0.95 }}
                     onClick={() => {}}
-                    className="flex-1 py-2.5 bg-[#0A0A0A] text-white rounded-xl text-sm font-medium"
+                    className="flex-1 py-2.5 bg-emerald-800 text-white rounded-xl text-sm font-medium"
                   >
                     View Details
                   </motion.button>
@@ -291,7 +291,7 @@ export default function AccountsScreen() {
       <GlassCard className="p-5">
         <div className="flex items-center gap-2 mb-4">
           <Sparkles className="w-5 h-5 text-[#A8E6CF]" />
-          <h3 className="font-medium text-[#0A0A0A]">Savings Benefits</h3>
+          <h3 className="font-medium text-emerald-800">Savings Benefits</h3>
           <span className="ml-auto px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs rounded-full">AI Recommended</span>
         </div>
         <div className="space-y-3">
@@ -304,8 +304,8 @@ export default function AccountsScreen() {
               <TrendingUp className="w-4 h-4 text-[#2ECC71]" />
             </div>
             <div>
-              <p className="text-sm font-medium text-[#0A0A0A]">Competitive Interest Rates</p>
-              <p className="text-xs text-[#0A0A0A]/50">Earn up to 4.5% APY on your savings</p>
+              <p className="text-sm font-medium text-emerald-800">Competitive Interest Rates</p>
+              <p className="text-xs text-emerald-800/50">Earn up to 4.5% APY on your savings</p>
             </div>
           </motion.div>
           <motion.div
@@ -318,8 +318,8 @@ export default function AccountsScreen() {
               <Lock className="w-4 h-4 text-[#2ECC71]" />
             </div>
             <div>
-              <p className="text-sm font-medium text-[#0A0A0A]">FDIC Insured</p>
-              <p className="text-xs text-[#0A0A0A]/50">Your deposits are protected up to $250,000</p>
+              <p className="text-sm font-medium text-emerald-800">FDIC Insured</p>
+              <p className="text-xs text-emerald-800/50">Your deposits are protected up to $250,000</p>
             </div>
           </motion.div>
         </div>
@@ -343,8 +343,8 @@ export default function AccountsScreen() {
               className="w-full bg-white rounded-t-3xl p-5 max-h-[85vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="w-12 h-1 bg-[#0A0A0A]/20 rounded-full mx-auto mb-4" />
-              <h2 className="text-xl font-bold text-[#0A0A0A] mb-6">Create New Account</h2>
+              <div className="w-12 h-1 bg-emerald-800/20 rounded-full mx-auto mb-4" />
+              <h2 className="text-xl font-bold text-emerald-800 mb-6">Create New Account</h2>
 
               {/* Account Type Selection */}
               <div className="grid grid-cols-2 gap-4 mb-6">
@@ -362,9 +362,9 @@ export default function AccountsScreen() {
                         : 'border-[#0A0A0A]/10'
                     }`}
                   >
-                    <type.icon className={`w-8 h-8 mx-auto mb-2 ${selectedType === type.id ? 'text-[#2ECC71]' : 'text-[#0A0A0A]/40'}`} />
-                    <h3 className="font-medium text-[#0A0A0A]">{type.name}</h3>
-                    <p className="text-xs text-[#0A0A0A]/50">{type.desc}</p>
+                    <type.icon className={`w-8 h-8 mx-auto mb-2 ${selectedType === type.id ? 'text-[#2ECC71]' : 'text-emerald-800/40'}`} />
+                    <h3 className="font-medium text-emerald-800">{type.name}</h3>
+                    <p className="text-xs text-emerald-800/50">{type.desc}</p>
                   </motion.button>
                 ))}
               </div>
@@ -376,13 +376,13 @@ export default function AccountsScreen() {
                   placeholder="e.g., Emergency Fund"
                 />
                 <div>
-                  <label className="block text-sm font-medium text-[#0A0A0A] mb-2">Initial Deposit</label>
+                  <label className="block text-sm font-medium text-emerald-800 mb-2">Initial Deposit</label>
                   <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#0A0A0A]/40">$</span>
+                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-800/40">$</span>
                     <input
                       type="number"
                       placeholder="0.00"
-                      className="w-full pl-8 pr-4 py-3 bg-[#F7F9F4] border border-[#0A0A0A]/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#A8E6CF] focus:border-transparent"
+                      className="w-full pl-8 pr-4 py-3 bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 border border-[#0A0A0A]/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#A8E6CF] focus:border-transparent"
                     />
                   </div>
                 </div>
@@ -396,7 +396,7 @@ export default function AccountsScreen() {
                   className="mt-4 p-4 bg-[#A8E6CF]/10 rounded-xl"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-[#0A0A0A]/60">Estimated APY</span>
+                    <span className="text-sm text-emerald-800/60">Estimated APY</span>
                     <span className="text-lg font-bold text-[#2ECC71]">
                       {selectedType === 'savings' ? '4.5%' : '0.5%'}
                     </span>

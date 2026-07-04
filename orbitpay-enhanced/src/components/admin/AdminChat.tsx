@@ -64,16 +64,16 @@ export default function AdminChat() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-[#0A0A0A]">B2B Chat System</h1>
-        <p className="text-sm text-[#0A0A0A]/50">{chatRooms.reduce((s, r) => s + r.unreadCount, 0)} unread messages</p>
+        <h1 className="text-2xl font-semibold text-emerald-800">B2B Chat System</h1>
+        <p className="text-sm text-emerald-800/50">{chatRooms.reduce((s, r) => s + r.unreadCount, 0)} unread messages</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-220px)]">
         {/* Chat List */}
         <GlassCard className="overflow-hidden flex flex-col">
-          <div className="p-4 border-b border-white/20 space-y-3">
+          <div className="p-4 border-b border-emerald-200/20 space-y-3">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0A0A0A]/30" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-800/30" />
               <input
                 type="text"
                 value={searchChat}
@@ -89,7 +89,7 @@ export default function AdminChat() {
                   onClick={() => setChatFilter(f)}
                   className={cn(
                     'flex-1 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors',
-                    chatFilter === f ? 'bg-[#0A0A0A] text-white' : 'text-[#0A0A0A]/40 hover:text-[#0A0A0A]'
+                    chatFilter === f ? 'bg-emerald-800 text-white' : 'text-emerald-800/40 hover:text-emerald-800'
                   )}
                 >
                   {f}
@@ -116,12 +116,12 @@ export default function AdminChat() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
-                    <p className="text-sm font-medium text-[#0A0A0A]">{room.userName}</p>
-                    <span className="text-[10px] text-[#0A0A0A]/30">
+                    <p className="text-sm font-medium text-emerald-800">{room.userName}</p>
+                    <span className="text-[10px] text-emerald-800/30">
                       {new Date(room.lastMessageAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </div>
-                  <p className="text-xs text-[#0A0A0A]/50 truncate mt-0.5">{room.lastMessage}</p>
+                  <p className="text-xs text-emerald-800/50 truncate mt-0.5">{room.lastMessage}</p>
                   <div className="flex items-center gap-2 mt-1.5">
                     {room.unreadCount > 0 && (
                       <span className="px-1.5 py-0.5 bg-[#FF6B6B] text-white text-[10px] rounded-full font-medium">
@@ -143,14 +143,14 @@ export default function AdminChat() {
           {activeRoom ? (
             <GlassCard className="flex-1 flex flex-col overflow-hidden">
               {/* Chat Header */}
-              <div className="p-4 border-b border-white/20 flex items-center justify-between">
+              <div className="p-4 border-b border-emerald-200/20 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <img src={activeRoom.userAvatar} alt="" className="w-10 h-10 rounded-full" />
                   <div>
-                    <p className="text-sm font-medium text-[#0A0A0A]">{activeRoom.userName}</p>
+                    <p className="text-sm font-medium text-emerald-800">{activeRoom.userName}</p>
                     <div className="flex items-center gap-1.5">
-                      <span className={cn('w-1.5 h-1.5 rounded-full', activeRoom.isUserOnline ? 'bg-[#2ECC71]' : 'bg-[#0A0A0A]/20')} />
-                      <span className="text-xs text-[#0A0A0A]/40">{activeRoom.isUserOnline ? 'Online' : 'Offline'}</span>
+                      <span className={cn('w-1.5 h-1.5 rounded-full', activeRoom.isUserOnline ? 'bg-[#2ECC71]' : 'bg-emerald-800/20')} />
+                      <span className="text-xs text-emerald-800/40">{activeRoom.isUserOnline ? 'Online' : 'Offline'}</span>
                     </div>
                   </div>
                 </div>
@@ -159,7 +159,7 @@ export default function AdminChat() {
                     <GlassBadge variant="mint" size="sm">${roomUser.balanceUsd.toLocaleString()}</GlassBadge>
                   )}
                   <button className="w-8 h-8 rounded-lg hover:bg-white/30 flex items-center justify-center">
-                    <Flag className="w-4 h-4 text-[#0A0A0A]/30" />
+                    <Flag className="w-4 h-4 text-emerald-800/30" />
                   </button>
                 </div>
               </div>
@@ -179,9 +179,9 @@ export default function AdminChat() {
                         msg.senderType === 'admin' ? 'bg-[#A8E6CF]/30' : 'bg-[#DDA0DD]/30'
                       )}>
                         {msg.senderType === 'admin' ? (
-                          <Bot className="w-3.5 h-3.5 text-[#0A0A0A]" />
+                          <Bot className="w-3.5 h-3.5 text-emerald-800" />
                         ) : (
-                          <User className="w-3.5 h-3.5 text-[#0A0A0A]" />
+                          <User className="w-3.5 h-3.5 text-emerald-800" />
                         )}
                       </div>
                       <GlassSurface
@@ -190,8 +190,8 @@ export default function AdminChat() {
                           msg.senderType === 'admin' ? 'rounded-tr-none bg-[#A8E6CF]/15' : 'rounded-tl-none'
                         )}
                       >
-                        <p className="text-sm text-[#0A0A0A]">{msg.content}</p>
-                        <p className="text-[10px] text-[#0A0A0A]/30 mt-1">
+                        <p className="text-sm text-emerald-800">{msg.content}</p>
+                        <p className="text-[10px] text-emerald-800/30 mt-1">
                           {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </p>
                       </GlassSurface>
@@ -210,7 +210,7 @@ export default function AdminChat() {
                       setMessageText(reply);
                       setTimeout(() => handleSend(), 50);
                     }}
-                    className="flex-shrink-0 glass-pill px-3 py-1.5 text-xs text-[#0A0A0A]/60 hover:text-[#0A0A0A] hover:bg-white/30 transition-colors"
+                    className="flex-shrink-0 glass-pill px-3 py-1.5 text-xs text-emerald-800/60 hover:text-emerald-800 hover:bg-white/30 transition-colors"
                   >
                     {reply}
                   </button>
@@ -218,9 +218,9 @@ export default function AdminChat() {
               </div>
 
               {/* Input */}
-              <div className="p-4 border-t border-white/20">
+              <div className="p-4 border-t border-emerald-200/20">
                 <div className="flex items-center gap-2 glass-surface-strong rounded-2xl px-4 py-2">
-                  <button className="w-8 h-8 flex items-center justify-center text-[#0A0A0A]/30">
+                  <button className="w-8 h-8 flex items-center justify-center text-emerald-800/30">
                     <Paperclip className="w-4 h-4" />
                   </button>
                   <input
@@ -229,7 +229,7 @@ export default function AdminChat() {
                     onChange={(e) => setMessageText(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleSend()}
                     placeholder="Type a message..."
-                    className="flex-1 bg-transparent text-sm text-[#0A0A0A] placeholder:text-[#0A0A0A]/30 outline-none"
+                    className="flex-1 bg-transparent text-sm text-emerald-800 placeholder:text-emerald-800/30 outline-none"
                   />
                   <motion.button
                     whileTap={{ scale: 0.9 }}
@@ -237,7 +237,7 @@ export default function AdminChat() {
                     disabled={!messageText.trim()}
                     className={cn(
                       'w-8 h-8 rounded-lg flex items-center justify-center transition-colors',
-                      messageText.trim() ? 'bg-[#0A0A0A] text-white' : 'bg-[#0A0A0A]/10 text-[#0A0A0A]/30'
+                      messageText.trim() ? 'bg-emerald-800 text-white' : 'bg-emerald-800/10 text-emerald-800/30'
                     )}
                   >
                     <Send className="w-3.5 h-3.5" />
@@ -248,8 +248,8 @@ export default function AdminChat() {
           ) : (
             <GlassCard className="flex-1 flex items-center justify-center">
               <div className="text-center">
-                <MessageSquare className="w-12 h-12 text-[#0A0A0A]/20 mx-auto mb-3" />
-                <p className="text-[#0A0A0A]/40">Select a conversation to start</p>
+                <MessageSquare className="w-12 h-12 text-emerald-800/20 mx-auto mb-3" />
+                <p className="text-emerald-800/40">Select a conversation to start</p>
               </div>
             </GlassCard>
           )}

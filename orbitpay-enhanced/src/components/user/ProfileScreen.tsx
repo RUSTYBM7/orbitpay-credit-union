@@ -44,8 +44,8 @@ export default function ProfileScreen() {
     <div className="p-5 space-y-5 animate-fade-in">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-medium text-[#0A0A0A]">Profile</h1>
-        <p className="text-sm text-[#0A0A0A]/50">Manage your account</p>
+        <h1 className="text-2xl font-medium text-emerald-800">Profile</h1>
+        <p className="text-sm text-emerald-800/50">Manage your account</p>
       </div>
 
       {/* Profile Card */}
@@ -65,8 +65,8 @@ export default function ProfileScreen() {
             />
             <div className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-[#2ECC71] border-2 border-white" />
           </motion.div>
-          <h2 className="text-xl font-medium text-[#0A0A0A]">{user.fullName}</h2>
-          <p className="text-sm text-[#0A0A0A]/50 mb-3">{user.email}</p>
+          <h2 className="text-xl font-medium text-emerald-800">{user.fullName}</h2>
+          <p className="text-sm text-emerald-800/50 mb-3">{user.email}</p>
           <div className="flex items-center justify-center gap-2">
             <GlassBadge variant="mint" size="sm">
               {user.tier.toUpperCase()}
@@ -84,48 +84,48 @@ export default function ProfileScreen() {
       {/* Account Stats */}
       <div className="grid grid-cols-3 gap-3">
         <GlassCard className="p-4 text-center">
-          <p className="text-lg font-medium text-[#0A0A0A]">${(user.balanceUsd + user.balanceEur * 1.09 + user.balanceGbp * 1.27).toLocaleString('en-US', { maximumFractionDigits: 0 })}</p>
-          <p className="text-xs text-[#0A0A0A]/40">Total Balance</p>
+          <p className="text-lg font-medium text-emerald-800">${(user.balanceUsd + user.balanceEur * 1.09 + user.balanceGbp * 1.27).toLocaleString('en-US', { maximumFractionDigits: 0 })}</p>
+          <p className="text-xs text-emerald-800/40">Total Balance</p>
         </GlassCard>
         <GlassCard className="p-4 text-center">
-          <p className="text-lg font-medium text-[#0A0A0A]">{user.balanceBtc}</p>
-          <p className="text-xs text-[#0A0A0A]/40">BTC Holdings</p>
+          <p className="text-lg font-medium text-emerald-800">{user.balanceBtc}</p>
+          <p className="text-xs text-emerald-800/40">BTC Holdings</p>
         </GlassCard>
         <GlassCard className="p-4 text-center">
-          <p className="text-lg font-medium text-[#0A0A0A]">{user.tier === 'premium' ? '∞' : `$${user.dailyLimit.toLocaleString()}`}</p>
-          <p className="text-xs text-[#0A0A0A]/40">Daily Limit</p>
+          <p className="text-lg font-medium text-emerald-800">{user.tier === 'premium' ? '∞' : `$${user.dailyLimit.toLocaleString()}`}</p>
+          <p className="text-xs text-emerald-800/40">Daily Limit</p>
         </GlassCard>
       </div>
 
       {/* Personal Info Summary */}
       <GlassCard className="p-5 space-y-3">
-        <h3 className="font-medium text-[#0A0A0A]">Personal Information</h3>
+        <h3 className="font-medium text-emerald-800">Personal Information</h3>
         <div className="space-y-3">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
-              <User className="w-4 h-4 text-[#0A0A0A]/60" />
+              <User className="w-4 h-4 text-emerald-800/60" />
             </div>
             <div className="flex-1">
-              <p className="text-xs text-[#0A0A0A]/40">Full Name</p>
-              <p className="text-sm text-[#0A0A0A]">{user.fullName}</p>
+              <p className="text-xs text-emerald-800/40">Full Name</p>
+              <p className="text-sm text-emerald-800">{user.fullName}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
-              <Calendar className="w-4 h-4 text-[#0A0A0A]/60" />
+              <Calendar className="w-4 h-4 text-emerald-800/60" />
             </div>
             <div className="flex-1">
-              <p className="text-xs text-[#0A0A0A]/40">Date of Birth</p>
-              <p className="text-sm text-[#0A0A0A]">{user.dateOfBirth || 'Not set'}</p>
+              <p className="text-xs text-emerald-800/40">Date of Birth</p>
+              <p className="text-sm text-emerald-800">{user.dateOfBirth || 'Not set'}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
-              <MapPin className="w-4 h-4 text-[#0A0A0A]/60" />
+              <MapPin className="w-4 h-4 text-emerald-800/60" />
             </div>
             <div className="flex-1">
-              <p className="text-xs text-[#0A0A0A]/40">Address</p>
-              <p className="text-sm text-[#0A0A0A]">{user.address || 'Not set'}</p>
+              <p className="text-xs text-emerald-800/40">Address</p>
+              <p className="text-sm text-emerald-800">{user.address || 'Not set'}</p>
             </div>
           </div>
         </div>
@@ -133,7 +133,7 @@ export default function ProfileScreen() {
 
       {/* Quick Access Items - moved from bottom nav */}
       <div className="space-y-2">
-        <h3 className="font-medium text-[#0A0A0A] mb-2">Quick Access</h3>
+        <h3 className="font-medium text-emerald-800 mb-2">Quick Access</h3>
         {quickAccessItems.map((item, i) => (
           <motion.button
             key={i}
@@ -141,21 +141,21 @@ export default function ProfileScreen() {
             onClick={item.action}
             className="w-full glass-card px-4 py-3.5 flex items-center gap-3 text-left hover:bg-white/20 transition-colors"
           >
-            <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-[#0A0A0A]/60">
+            <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-emerald-800/60">
               {item.icon}
             </div>
             <div className="flex-1">
-              <p className="text-sm font-medium text-[#0A0A0A]">{item.label}</p>
-              <p className="text-xs text-[#0A0A0A]/40">{item.desc}</p>
+              <p className="text-sm font-medium text-emerald-800">{item.label}</p>
+              <p className="text-xs text-emerald-800/40">{item.desc}</p>
             </div>
-            <ChevronRight className="w-4 h-4 text-[#0A0A0A]/30" />
+            <ChevronRight className="w-4 h-4 text-emerald-800/30" />
           </motion.button>
         ))}
       </div>
 
       {/* Settings Items */}
       <div className="space-y-2">
-        <h3 className="font-medium text-[#0A0A0A] mb-2">Settings</h3>
+        <h3 className="font-medium text-emerald-800 mb-2">Settings</h3>
         {settingsItems.map((item, i) => (
           <motion.button
             key={i}
@@ -163,16 +163,16 @@ export default function ProfileScreen() {
             onClick={item.action}
             className="w-full glass-card px-4 py-3.5 flex items-center gap-3 text-left hover:bg-white/20 transition-colors"
           >
-            <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-[#0A0A0A]/60">
+            <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-emerald-800/60">
               {item.icon}
             </div>
             <div className="flex-1">
-              <p className="text-sm font-medium text-[#0A0A0A]">{item.label}</p>
-              <p className="text-xs text-[#0A0A0A]/40">{item.desc}</p>
+              <p className="text-sm font-medium text-emerald-800">{item.label}</p>
+              <p className="text-xs text-emerald-800/40">{item.desc}</p>
             </div>
             {item.toggle ? (
               <div className={`w-11 h-6 rounded-full p-0.5 transition-colors ${
-                item.value ? 'bg-[#A8E6CF]' : 'bg-[#0A0A0A]/10'
+                item.value ? 'bg-[#A8E6CF]' : 'bg-emerald-800/10'
               }`}>
                 <motion.div
                   animate={{ x: item.value ? 20 : 0 }}
@@ -180,7 +180,7 @@ export default function ProfileScreen() {
                 ></motion.div>
               </div>
             ) : (
-              <ChevronRight className="w-4 h-4 text-[#0A0A0A]/30" />
+              <ChevronRight className="w-4 h-4 text-emerald-800/30" />
             )}
           </motion.button>
         ))}
@@ -201,7 +201,7 @@ export default function ProfileScreen() {
         Log Out
       </GlassButton>
 
-      <p className="text-center text-xs text-[#0A0A0A]/30 pb-4">
+      <p className="text-center text-xs text-emerald-800/30 pb-4">
         OrbitPay Credit Union v1.0.0
       </p>
     </div>

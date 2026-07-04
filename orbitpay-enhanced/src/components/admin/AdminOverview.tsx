@@ -85,8 +85,8 @@ export default function AdminOverview({ stats }: AdminOverviewProps) {
       {/* Header with System Status */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-[#0A0A0A]">Command Center</h1>
-          <p className="text-sm text-[#0A0A0A]/50">Real-time banking operations overview</p>
+          <h1 className="text-2xl font-semibold text-emerald-800">Command Center</h1>
+          <p className="text-sm text-emerald-800/50">Real-time banking operations overview</p>
         </div>
 
         {/* System Health Indicators */}
@@ -101,16 +101,16 @@ export default function AdminOverview({ stats }: AdminOverviewProps) {
               animate={{ scale: [1, 1.2, 1], opacity: [1, 0.7, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
             />
-            <span className="text-sm font-medium text-[#0A0A0A]">{systemStatus}</span>
+            <span className="text-sm font-medium text-emerald-800">{systemStatus}</span>
           </div>
           <div className="glass-card px-4 py-2 rounded-xl flex items-center gap-2">
-            <Server className="w-4 h-4 text-[#0A0A0A]/50" />
-            <span className="text-sm text-[#0A0A0A]">{uptime.toFixed(2)}%</span>
-            <span className="text-xs text-[#0A0A0A]/40">Uptime</span>
+            <Server className="w-4 h-4 text-emerald-800/50" />
+            <span className="text-sm text-emerald-800">{uptime.toFixed(2)}%</span>
+            <span className="text-xs text-emerald-800/40">Uptime</span>
           </div>
           <div className="glass-card px-4 py-2 rounded-xl flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[#0A0A0A]/50" />
-            <span className="text-sm text-[#0A0A0A]">Live</span>
+            <Clock className="w-4 h-4 text-emerald-800/50" />
+            <span className="text-sm text-emerald-800">Live</span>
           </div>
         </motion.div>
       </div>
@@ -138,7 +138,7 @@ export default function AdminOverview({ stats }: AdminOverviewProps) {
                 transition={{ duration: 1.5, repeat: Infinity }}
               />
             </div>
-            <p className="text-sm text-[#0A0A0A]/80">
+            <p className="text-sm text-emerald-800/80">
               System performing optimally. All metrics within normal parameters. Consider scaling API capacity by 15% before peak hours.
             </p>
           </div>
@@ -171,8 +171,8 @@ export default function AdminOverview({ stats }: AdminOverviewProps) {
                   {stat.change}
                 </span>
               </div>
-              <p className="text-2xl font-bold text-[#0A0A0A]">{stat.value}</p>
-              <p className="text-xs text-[#0A0A0A]/40 mt-0.5">{stat.label}</p>
+              <p className="text-2xl font-bold text-emerald-800">{stat.value}</p>
+              <p className="text-xs text-emerald-800/40 mt-0.5">{stat.label}</p>
             </GlassCard>
           </motion.div>
         ))}
@@ -192,9 +192,9 @@ export default function AdminOverview({ stats }: AdminOverviewProps) {
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
                   <TrendingUp className="w-4 h-4 text-white" />
                 </div>
-                <h3 className="font-semibold text-[#0A0A0A]">Revenue</h3>
+                <h3 className="font-semibold text-emerald-800">Revenue</h3>
               </div>
-              <span className="text-xs text-[#0A0A0A]/40">Last 6 months</span>
+              <span className="text-xs text-emerald-800/40">Last 6 months</span>
             </div>
             <div className="h-48">
               <ResponsiveContainer width="100%" height="100%">
@@ -230,9 +230,9 @@ export default function AdminOverview({ stats }: AdminOverviewProps) {
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-400 to-purple-500 flex items-center justify-center">
                   <Activity className="w-4 h-4 text-white" />
                 </div>
-                <h3 className="font-semibold text-[#0A0A0A]">Transaction Volume</h3>
+                <h3 className="font-semibold text-emerald-800">Transaction Volume</h3>
               </div>
-              <span className="text-xs text-[#0A0A0A]/40">This week</span>
+              <span className="text-xs text-emerald-800/40">This week</span>
             </div>
             <div className="h-48">
               <ResponsiveContainer width="100%" height="100%">
@@ -262,7 +262,7 @@ export default function AdminOverview({ stats }: AdminOverviewProps) {
           <GlassCard className="p-4">
             <div className="flex items-center gap-2 mb-3">
               <Wifi className="w-4 h-4 text-emerald-500" />
-              <h3 className="font-semibold text-[#0A0A0A] text-sm">System Health</h3>
+              <h3 className="font-semibold text-emerald-800 text-sm">System Health</h3>
             </div>
             <div className="flex gap-4">
               {systemHealthData.map((item, i) => (
@@ -281,11 +281,11 @@ export default function AdminOverview({ stats }: AdminOverviewProps) {
                         transition={{ delay: 0.5 + i * 0.1, duration: 1, ease: 'easeOut' }}
                       />
                     </svg>
-                    <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-[#0A0A0A]">
+                    <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-emerald-800">
                       {item.value}%
                     </span>
                   </div>
-                  <p className="text-[10px] text-[#0A0A0A]/50">{item.name}</p>
+                  <p className="text-[10px] text-emerald-800/50">{item.name}</p>
                 </div>
               ))}
             </div>
@@ -295,7 +295,7 @@ export default function AdminOverview({ stats }: AdminOverviewProps) {
           <GlassCard className="p-4">
             <div className="flex items-center gap-2 mb-3">
               <Globe className="w-4 h-4 text-violet-500" />
-              <h3 className="font-semibold text-[#0A0A0A] text-sm">Transaction Mix</h3>
+              <h3 className="font-semibold text-emerald-800 text-sm">Transaction Mix</h3>
             </div>
             <div className="flex items-center gap-3">
               <div className="w-16 h-16">
@@ -321,8 +321,8 @@ export default function AdminOverview({ stats }: AdminOverviewProps) {
                 {transactionTypes.map((item, i) => (
                   <div key={i} className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }} />
-                    <span className="text-xs text-[#0A0A0A]/70 flex-1">{item.name}</span>
-                    <span className="text-xs font-medium text-[#0A0A0A]">{item.value}%</span>
+                    <span className="text-xs text-emerald-800/70 flex-1">{item.name}</span>
+                    <span className="text-xs font-medium text-emerald-800">{item.value}%</span>
                   </div>
                 ))}
               </div>
@@ -349,9 +349,9 @@ export default function AdminOverview({ stats }: AdminOverviewProps) {
                 >
                   <AlertTriangle className="w-4 h-4 text-white" />
                 </motion.div>
-                <h3 className="font-semibold text-[#0A0A0A]">Active Alerts</h3>
+                <h3 className="font-semibold text-emerald-800">Active Alerts</h3>
               </div>
-              <span className="text-xs text-[#0A0A0A]/40">{recentAlerts.length} alerts</span>
+              <span className="text-xs text-emerald-800/40">{recentAlerts.length} alerts</span>
             </div>
             <div className="space-y-2 max-h-[280px] overflow-y-auto glass-scrollbar pr-2">
               {recentAlerts.length === 0 ? (
@@ -363,8 +363,8 @@ export default function AdminOverview({ stats }: AdminOverviewProps) {
                   <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-100 to-green-100 mx-auto mb-3 flex items-center justify-center">
                     <ShieldCheck className="w-8 h-8 text-emerald-500" />
                   </div>
-                  <p className="text-sm text-[#0A0A0A]/50">All systems operational</p>
-                  <p className="text-xs text-[#0A0A0A]/30">No alerts require attention</p>
+                  <p className="text-sm text-emerald-800/50">All systems operational</p>
+                  <p className="text-xs text-emerald-800/30">No alerts require attention</p>
                 </motion.div>
               ) : (
                 recentAlerts.map((alert, i) => (
@@ -390,10 +390,10 @@ export default function AdminOverview({ stats }: AdminOverviewProps) {
                       )}
                     </motion.div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-[#0A0A0A] truncate group-hover:text-[#0A0A0A]/80">
+                      <p className="text-sm font-medium text-emerald-800 truncate group-hover:text-emerald-800/80">
                         {alert.description}
                       </p>
-                      <p className="text-xs text-[#0A0A0A]/40">
+                      <p className="text-xs text-emerald-800/40">
                         {alert.recipientName || 'System'} • {new Date(alert.createdAt).toLocaleString()}
                       </p>
                     </div>
@@ -421,9 +421,9 @@ export default function AdminOverview({ stats }: AdminOverviewProps) {
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center">
                   <Zap className="w-4 h-4 text-white" />
                 </div>
-                <h3 className="font-semibold text-[#0A0A0A]">Admin Activity</h3>
+                <h3 className="font-semibold text-emerald-800">Admin Activity</h3>
               </div>
-              <span className="text-xs text-[#0A0A0A]/40">Last 5 actions</span>
+              <span className="text-xs text-emerald-800/40">Last 5 actions</span>
             </div>
             <div className="space-y-2 max-h-[280px] overflow-y-auto glass-scrollbar pr-2">
               {adminActions.slice(0, 5).map((action, i) => (
@@ -438,14 +438,14 @@ export default function AdminOverview({ stats }: AdminOverviewProps) {
                     <TrendingUp className="w-5 h-5 text-violet-500" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-[#0A0A0A]">
+                    <p className="text-sm font-medium text-emerald-800">
                       {action.actionType.replace(/_/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase())}
                     </p>
-                    <p className="text-xs text-[#0A0A0A]/40">
+                    <p className="text-xs text-emerald-800/40">
                       {action.adminName} • {action.targetUserName || 'System'}
                     </p>
                   </div>
-                  <span className="text-xs text-[#0A0A0A]/30">
+                  <span className="text-xs text-emerald-800/30">
                     {new Date(action.createdAt).toLocaleDateString()}
                   </span>
                 </motion.div>

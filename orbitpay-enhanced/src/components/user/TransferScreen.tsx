@@ -114,7 +114,7 @@ export default function TransferScreen() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F9F4] p-5 pb-24 animate-fade-in">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 p-5 pb-24 animate-fade-in">
       {/* Header */}
       <div className="flex items-center gap-3 mb-6">
         <motion.button
@@ -128,7 +128,7 @@ export default function TransferScreen() {
         >
           <ArrowLeft className="w-5 h-5" />
         </motion.button>
-        <h1 className="text-xl font-medium text-[#0A0A0A]">
+        <h1 className="text-xl font-medium text-emerald-800">
           {step === 'recipient' && 'Transfer'}
           {step === 'amount' && 'Enter Amount'}
           {step === 'confirm' && 'Confirm'}
@@ -169,7 +169,7 @@ export default function TransferScreen() {
                       transition={{ duration: 1.5, repeat: Infinity }}
                     />
                   </div>
-                  <p className="text-sm text-[#0A0A0A]/80">
+                  <p className="text-sm text-emerald-800/80">
                     Smart transfers powered by AI fraud detection and insights
                   </p>
                 </div>
@@ -178,13 +178,13 @@ export default function TransferScreen() {
 
             {/* Search */}
             <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#0A0A0A]/30" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-emerald-800/30" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by name or phone"
-                className="w-full glass-input pl-12 pr-4 py-3.5 rounded-xl text-[#0A0A0A] placeholder:text-[#0A0A0A]/30"
+                className="w-full glass-input pl-12 pr-4 py-3.5 rounded-xl text-emerald-800 placeholder:text-emerald-800/30"
               />
             </div>
 
@@ -194,14 +194,14 @@ export default function TransferScreen() {
                 whileTap={{ scale: 0.95 }}
                 className="flex-1 glass-card py-3 flex items-center justify-center gap-2 card-hover"
               >
-                <QrCode className="w-5 h-5 text-[#0A0A0A]/60" />
+                <QrCode className="w-5 h-5 text-emerald-800/60" />
                 <span className="text-sm font-medium">Scan QR</span>
               </motion.button>
               <motion.button
                 whileTap={{ scale: 0.95 }}
                 className="flex-1 glass-card py-3 flex items-center justify-center gap-2 card-hover"
               >
-                <User className="w-5 h-5 text-[#0A0A0A]/60" />
+                <User className="w-5 h-5 text-emerald-800/60" />
                 <span className="text-sm font-medium">By Username</span>
               </motion.button>
             </div>
@@ -211,7 +211,7 @@ export default function TransferScreen() {
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <Zap className="w-4 h-4 text-amber-500" />
-                  <h3 className="text-sm font-medium text-[#0A0A0A]/50">Frequent Contacts</h3>
+                  <h3 className="text-sm font-medium text-emerald-800/50">Frequent Contacts</h3>
                 </div>
                 <div className="flex gap-3 overflow-x-auto scrollbar-hide">
                   {frequentContacts.map((contact) => (
@@ -239,7 +239,7 @@ export default function TransferScreen() {
                           <Zap className="w-3 h-3 text-white" />
                         </motion.div>
                       </div>
-                      <span className="text-xs text-[#0A0A0A]/70 text-center truncate w-16">
+                      <span className="text-xs text-emerald-800/70 text-center truncate w-16">
                         {contact.name.split(' ')[0]}
                       </span>
                     </motion.button>
@@ -251,7 +251,7 @@ export default function TransferScreen() {
             {/* Recent */}
             {recentTransactions.length > 0 && (
               <div>
-                <h3 className="text-sm font-medium text-[#0A0A0A]/50 mb-3">Recent</h3>
+                <h3 className="text-sm font-medium text-emerald-800/50 mb-3">Recent</h3>
                 <div className="flex gap-3 overflow-x-auto scrollbar-hide">
                   {recentTransactions.map((txn) => (
                     <motion.button
@@ -271,7 +271,7 @@ export default function TransferScreen() {
                         alt={txn.recipientName}
                         className="w-14 h-14 rounded-full border-2 border-white/40"
                       />
-                      <span className="text-xs text-[#0A0A0A]/70 text-center truncate w-16">
+                      <span className="text-xs text-emerald-800/70 text-center truncate w-16">
                         {txn.recipientName?.split(' ')[0]}
                       </span>
                     </motion.button>
@@ -282,7 +282,7 @@ export default function TransferScreen() {
 
             {/* Contacts List */}
             <div>
-              <h3 className="text-sm font-medium text-[#0A0A0A]/50 mb-3">All Contacts</h3>
+              <h3 className="text-sm font-medium text-emerald-800/50 mb-3">All Contacts</h3>
               <div className="space-y-2">
                 {filteredContacts.map((contact, index) => (
                   <motion.button
@@ -303,15 +303,15 @@ export default function TransferScreen() {
                       className="w-11 h-11 rounded-full"
                     />
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-[#0A0A0A]">{contact.name}</p>
-                      <p className="text-xs text-[#0A0A0A]/40">{contact.phone}</p>
+                      <p className="text-sm font-medium text-emerald-800">{contact.name}</p>
+                      <p className="text-xs text-emerald-800/40">{contact.phone}</p>
                     </div>
                     {contact.frequent && (
                       <div className="px-2 py-1 bg-amber-100 rounded-full">
                         <Zap className="w-3 h-3 text-amber-600" />
                       </div>
                     )}
-                    <ChevronRight className="w-4 h-4 text-[#0A0A0A]/30" />
+                    <ChevronRight className="w-4 h-4 text-emerald-800/30" />
                   </motion.button>
                 ))}
               </div>
@@ -342,7 +342,7 @@ export default function TransferScreen() {
                 >
                   <Bot className="w-3 h-3 text-white" />
                 </motion.div>
-                <p className="text-xs text-[#0A0A0A]/80 flex-1">
+                <p className="text-xs text-emerald-800/80 flex-1">
                   {aiTypingText}
                   <motion.span
                     animate={{ opacity: [1, 0, 1] }}
@@ -364,12 +364,12 @@ export default function TransferScreen() {
                   className="w-10 h-10 rounded-full"
                 />
                 <div>
-                  <p className="text-sm font-medium text-[#0A0A0A]">{selectedContact.name}</p>
-                  <p className="text-xs text-[#0A0A0A]/40">{selectedContact.phone}</p>
+                  <p className="text-sm font-medium text-emerald-800">{selectedContact.name}</p>
+                  <p className="text-xs text-emerald-800/40">{selectedContact.phone}</p>
                 </div>
                 <button
                   onClick={() => setStep('recipient')}
-                  className="ml-auto text-xs text-[#0A0A0A]/40 hover:text-[#0A0A0A]"
+                  className="ml-auto text-xs text-emerald-800/40 hover:text-emerald-800"
                 >
                   Change
                 </button>
@@ -391,11 +391,11 @@ export default function TransferScreen() {
                 key={amount}
                 initial={{ scale: 1.1 }}
                 animate={{ scale: 1 }}
-                className="text-5xl font-light text-[#0A0A0A] tracking-tight"
+                className="text-5xl font-light text-emerald-800 tracking-tight"
               >
                 {amount ? `$${Number(amount).toLocaleString('en-US')}` : '$0'}
               </motion.p>
-              <p className="text-xs text-[#0A0A0A]/40 mt-2">
+              <p className="text-xs text-emerald-800/40 mt-2">
                 Balance: ${user.balanceUsd.toLocaleString('en-US', { minimumFractionDigits: 2 })}
               </p>
             </div>
@@ -421,7 +421,7 @@ export default function TransferScreen() {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Add a note (optional)"
-              className="w-full glass-input px-4 py-3 rounded-xl text-[#0A0A0A] placeholder:text-[#0A0A0A]/30 text-center"
+              className="w-full glass-input px-4 py-3 rounded-xl text-emerald-800 placeholder:text-emerald-800/30 text-center"
             />
 
             {/* Keypad */}
@@ -477,25 +477,25 @@ export default function TransferScreen() {
                 />
               </div>
               <div>
-                <p className="text-lg font-medium text-[#0A0A0A]">{selectedContact?.name}</p>
-                <p className="text-sm text-[#0A0A0A]/40">{selectedContact?.phone}</p>
+                <p className="text-lg font-medium text-emerald-800">{selectedContact?.name}</p>
+                <p className="text-sm text-emerald-800/40">{selectedContact?.phone}</p>
               </div>
               <div className="py-4 border-t border-b border-white/20">
-                <p className="text-3xl font-light text-[#0A0A0A]">${Number(amount).toLocaleString('en-US', { minimumFractionDigits: 2 })}</p>
-                {note && <p className="text-sm text-[#0A0A0A]/40 mt-2">"{note}"</p>}
+                <p className="text-3xl font-light text-emerald-800">${Number(amount).toLocaleString('en-US', { minimumFractionDigits: 2 })}</p>
+                {note && <p className="text-sm text-emerald-800/40 mt-2">"{note}"</p>}
               </div>
               <div className="space-y-2 text-left">
                 <div className="flex justify-between text-sm">
-                  <span className="text-[#0A0A0A]/40">From</span>
-                  <span className="text-[#0A0A0A]">Main Account</span>
+                  <span className="text-emerald-800/40">From</span>
+                  <span className="text-emerald-800">Main Account</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-[#0A0A0A]/40">Fee</span>
-                  <span className="text-[#0A0A0A]">$0.50</span>
+                  <span className="text-emerald-800/40">Fee</span>
+                  <span className="text-emerald-800">$0.50</span>
                 </div>
                 <div className="flex justify-between text-sm font-medium">
-                  <span className="text-[#0A0A0A]/40">Total</span>
-                  <span className="text-[#0A0A0A]">${(Number(amount) + 0.5).toFixed(2)}</span>
+                  <span className="text-emerald-800/40">Total</span>
+                  <span className="text-emerald-800">${(Number(amount) + 0.5).toFixed(2)}</span>
                 </div>
               </div>
             </GlassCard>
@@ -511,8 +511,8 @@ export default function TransferScreen() {
                   <Shield className="w-5 h-5 text-white" />
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm font-medium text-[#0A0A0A]">AI Security Check</p>
-                  <p className="text-xs text-[#0A0A0A]/50">Transaction verified safe</p>
+                  <p className="text-sm font-medium text-emerald-800">AI Security Check</p>
+                  <p className="text-xs text-emerald-800/50">Transaction verified safe</p>
                 </div>
                 <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center">
                   <Check className="w-4 h-4 text-emerald-600" />
@@ -551,7 +551,7 @@ export default function TransferScreen() {
               >
                 <Shield className="w-full h-full text-emerald-500" />
               </motion.div>
-              <h3 className="text-lg font-medium text-[#0A0A0A] mb-2">AI Security Scan</h3>
+              <h3 className="text-lg font-medium text-emerald-800 mb-2">AI Security Scan</h3>
               <div className="relative w-full h-2 bg-[#0A0A0A]/10 rounded-full overflow-hidden mb-2">
                 <motion.div
                   className="absolute inset-y-0 left-0 bg-gradient-to-r from-emerald-400 to-teal-500"
@@ -559,7 +559,7 @@ export default function TransferScreen() {
                   initial={{ width: 0 }}
                 />
               </div>
-              <p className="text-sm text-[#0A0A0A]/50">{Math.round(fraudScore)}% Secure</p>
+              <p className="text-sm text-emerald-800/50">{Math.round(fraudScore)}% Secure</p>
             </motion.div>
           </motion.div>
         )}
@@ -580,8 +580,8 @@ export default function TransferScreen() {
             >
               <Check className="w-10 h-10 text-[#2ECC71]" />
             </motion.div>
-            <h2 className="text-2xl font-medium text-[#0A0A0A] mb-2">Transfer Sent!</h2>
-            <p className="text-[#0A0A0A]/50 text-center">
+            <h2 className="text-2xl font-medium text-emerald-800 mb-2">Transfer Sent!</h2>
+            <p className="text-emerald-800/50 text-center">
               ${Number(amount).toLocaleString('en-US', { minimumFractionDigits: 2 })} sent to {selectedContact?.name}
             </p>
           </motion.div>

@@ -8,9 +8,9 @@ import { cn } from '@/lib/utils';
 
 const roleColors: Record<AdminRole, string> = {
   super_admin: 'bg-[#FF6B6B]/15 text-[#FF6B6B]',
-  support_admin: 'bg-[#A8E6CF]/20 text-[#0A0A0A]',
-  finance_admin: 'bg-[#DDA0DD]/20 text-[#0A0A0A]',
-  viewer: 'bg-[#0A0A0A]/10 text-[#0A0A0A]/50',
+  support_admin: 'bg-[#A8E6CF]/20 text-emerald-800',
+  finance_admin: 'bg-[#DDA0DD]/20 text-emerald-800',
+  viewer: 'bg-emerald-800/10 text-emerald-800/50',
 };
 
 export default function StaffManagement() {
@@ -35,8 +35,8 @@ export default function StaffManagement() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-[#0A0A0A]">Staff Management</h1>
-          <p className="text-sm text-[#0A0A0A]/50">{adminUsers.length} admin accounts</p>
+          <h1 className="text-2xl font-semibold text-emerald-800">Staff Management</h1>
+          <p className="text-sm text-emerald-800/50">{adminUsers.length} admin accounts</p>
         </div>
         <GlassButton variant="primary" size="sm" onClick={() => setShowAddModal(true)} icon={<Plus className="w-4 h-4" />}>
           Add Admin
@@ -56,8 +56,8 @@ export default function StaffManagement() {
                 <div className="flex items-center gap-3">
                   <img src={admin.avatar} alt="" className="w-12 h-12 rounded-full" />
                   <div>
-                    <p className="font-medium text-[#0A0A0A]">{admin.fullName}</p>
-                    <p className="text-xs text-[#0A0A0A]/40">{admin.email}</p>
+                    <p className="font-medium text-emerald-800">{admin.fullName}</p>
+                    <p className="text-xs text-emerald-800/40">{admin.email}</p>
                   </div>
                 </div>
                 <span className={cn('px-2.5 py-1 rounded-full text-xs font-medium', roleColors[admin.role])}>
@@ -66,19 +66,19 @@ export default function StaffManagement() {
               </div>
               <div className="space-y-2 mb-4">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-[#0A0A0A]/40">Last Login</span>
-                  <span className="text-[#0A0A0A]">{new Date(admin.lastLogin).toLocaleDateString()}</span>
+                  <span className="text-emerald-800/40">Last Login</span>
+                  <span className="text-emerald-800">{new Date(admin.lastLogin).toLocaleDateString()}</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-[#0A0A0A]/40">Status</span>
+                  <span className="text-emerald-800/40">Status</span>
                   <div className="flex items-center gap-1.5">
-                    <span className={cn('w-2 h-2 rounded-full', admin.isOnline ? 'bg-[#2ECC71]' : 'bg-[#0A0A0A]/20')} />
-                    <span className="text-[#0A0A0A]">{admin.isOnline ? 'Online' : 'Offline'}</span>
+                    <span className={cn('w-2 h-2 rounded-full', admin.isOnline ? 'bg-[#2ECC71]' : 'bg-emerald-800/20')} />
+                    <span className="text-emerald-800">{admin.isOnline ? 'Online' : 'Offline'}</span>
                   </div>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-[#0A0A0A]/40">IP Whitelist</span>
-                  <span className="text-[#0A0A0A]">{admin.ipWhitelist.length} IPs</span>
+                  <span className="text-emerald-800/40">IP Whitelist</span>
+                  <span className="text-emerald-800">{admin.ipWhitelist.length} IPs</span>
                 </div>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -90,10 +90,10 @@ export default function StaffManagement() {
                 )}
               </div>
               <div className="flex gap-2 mt-4 pt-4 border-t border-white/10">
-                <button className="flex-1 py-2 rounded-xl text-xs font-medium text-[#0A0A0A]/50 hover:text-[#0A0A0A] hover:bg-white/20 transition-colors flex items-center justify-center gap-1">
+                <button className="flex-1 py-2 rounded-xl text-xs font-medium text-emerald-800/50 hover:text-emerald-800 hover:bg-white/20 transition-colors flex items-center justify-center gap-1">
                   <Eye className="w-3.5 h-3.5" /> View
                 </button>
-                <button className="flex-1 py-2 rounded-xl text-xs font-medium text-[#0A0A0A]/50 hover:text-[#0A0A0A] hover:bg-white/20 transition-colors flex items-center justify-center gap-1">
+                <button className="flex-1 py-2 rounded-xl text-xs font-medium text-emerald-800/50 hover:text-emerald-800 hover:bg-white/20 transition-colors flex items-center justify-center gap-1">
                   <Edit3 className="w-3.5 h-3.5" /> Edit
                 </button>
               </div>
@@ -120,22 +120,22 @@ export default function StaffManagement() {
               className="glass-surface-strong rounded-3xl max-w-md w-full p-6"
             >
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-semibold text-[#0A0A0A]">Add Admin</h2>
+                <h2 className="text-xl font-semibold text-emerald-800">Add Admin</h2>
                 <button onClick={() => setShowAddModal(false)} className="w-8 h-8 rounded-lg hover:bg-white/30 flex items-center justify-center">
                   <X className="w-5 h-5" />
                 </button>
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs text-[#0A0A0A]/50 mb-1 block">Full Name</label>
+                  <label className="text-xs text-emerald-800/50 mb-1 block">Full Name</label>
                   <input type="text" className="w-full glass-input px-4 py-2.5 rounded-xl text-sm" placeholder="John Doe" />
                 </div>
                 <div>
-                  <label className="text-xs text-[#0A0A0A]/50 mb-1 block">Email</label>
+                  <label className="text-xs text-emerald-800/50 mb-1 block">Email</label>
                   <input type="email" className="w-full glass-input px-4 py-2.5 rounded-xl text-sm" placeholder="admin@glassbank.com" />
                 </div>
                 <div>
-                  <label className="text-xs text-[#0A0A0A]/50 mb-1 block">Role</label>
+                  <label className="text-xs text-emerald-800/50 mb-1 block">Role</label>
                   <select
                     value={newAdmin.role}
                     onChange={(e) => setNewAdmin({ ...newAdmin, role: e.target.value as AdminRole })}
@@ -148,7 +148,7 @@ export default function StaffManagement() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs text-[#0A0A0A]/50 mb-2 block">Permissions</label>
+                  <label className="text-xs text-emerald-800/50 mb-2 block">Permissions</label>
                   <div className="flex flex-wrap gap-2">
                     {allPermissions.map((perm) => (
                       <button
@@ -165,8 +165,8 @@ export default function StaffManagement() {
                         className={cn(
                           'px-3 py-1.5 rounded-lg text-xs font-medium transition-colors',
                           newAdmin.permissions.includes(perm.key)
-                            ? 'bg-[#A8E6CF] text-[#0A0A0A]'
-                            : 'glass-button text-[#0A0A0A]/50'
+                            ? 'bg-[#A8E6CF] text-emerald-800'
+                            : 'glass-button text-emerald-800/50'
                         )}
                       >
                         {perm.label}

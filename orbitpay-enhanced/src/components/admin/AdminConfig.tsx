@@ -44,8 +44,8 @@ export default function AdminConfig() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-[#0A0A0A]">Configuration</h1>
-          <p className="text-sm text-[#0A0A0A]/50">Manage app settings and branding</p>
+          <h1 className="text-2xl font-semibold text-emerald-800">Configuration</h1>
+          <p className="text-sm text-emerald-800/50">Manage app settings and branding</p>
         </div>
         <GlassButton
           variant={saved ? 'gradient' : 'primary'}
@@ -61,11 +61,11 @@ export default function AdminConfig() {
       <GlassCard className="p-6">
         <div className="flex items-center gap-2 mb-5">
           <Palette className="w-5 h-5 text-[#A8E6CF]" />
-          <h2 className="font-medium text-[#0A0A0A]">Brand Settings</h2>
+          <h2 className="font-medium text-emerald-800">Brand Settings</h2>
         </div>
         <div className="space-y-4">
           <div>
-            <label className="text-xs text-[#0A0A0A]/50 mb-1.5 block">Brand Name</label>
+            <label className="text-xs text-emerald-800/50 mb-1.5 block">Brand Name</label>
             <input
               type="text"
               value={localConfig.brandName}
@@ -74,7 +74,7 @@ export default function AdminConfig() {
             />
           </div>
           <div>
-            <label className="text-xs text-[#0A0A0A]/50 mb-2 block">Brand Colors</label>
+            <label className="text-xs text-emerald-800/50 mb-2 block">Brand Colors</label>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {[
                 { key: 'mint', label: 'Mint', default: '#A8E6CF' },
@@ -83,7 +83,7 @@ export default function AdminConfig() {
                 { key: 'black', label: 'Black', default: '#0A0A0A' },
               ].map((color) => (
                 <div key={color.key}>
-                  <label className="text-[10px] text-[#0A0A0A]/40 mb-1 block">{color.label}</label>
+                  <label className="text-[10px] text-emerald-800/40 mb-1 block">{color.label}</label>
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
@@ -91,7 +91,7 @@ export default function AdminConfig() {
                       onChange={(e) => setLocalConfig({ ...localConfig, [color.key]: e.target.value })}
                       className="w-10 h-10 rounded-xl border-0 cursor-pointer"
                     />
-                    <span className="text-xs font-mono text-[#0A0A0A]/50">
+                    <span className="text-xs font-mono text-emerald-800/50">
                       {localConfig[color.key as keyof typeof localConfig] as string}
                     </span>
                   </div>
@@ -100,7 +100,7 @@ export default function AdminConfig() {
             </div>
           </div>
           <div>
-            <label className="text-xs text-[#0A0A0A]/50 mb-1.5 block">Glass Opacity: {Math.round(localConfig.glassOpacity * 100)}%</label>
+            <label className="text-xs text-emerald-800/50 mb-1.5 block">Glass Opacity: {Math.round(localConfig.glassOpacity * 100)}%</label>
             <input
               type="range"
               min={0.05}
@@ -115,11 +115,11 @@ export default function AdminConfig() {
             />
           </div>
           <div>
-            <label className="text-xs text-[#0A0A0A]/50 mb-1.5 block">Logo Upload</label>
+            <label className="text-xs text-emerald-800/50 mb-1.5 block">Logo Upload</label>
             <div className="border-2 border-dashed border-white/30 rounded-2xl p-8 text-center hover:border-[#A8E6CF]/50 transition-colors cursor-pointer">
-              <Upload className="w-8 h-8 text-[#0A0A0A]/20 mx-auto mb-2" />
-              <p className="text-sm text-[#0A0A0A]/40">Click to upload logo</p>
-              <p className="text-xs text-[#0A0A0A]/30">PNG, SVG up to 2MB</p>
+              <Upload className="w-8 h-8 text-emerald-800/20 mx-auto mb-2" />
+              <p className="text-sm text-emerald-800/40">Click to upload logo</p>
+              <p className="text-xs text-emerald-800/30">PNG, SVG up to 2MB</p>
             </div>
           </div>
         </div>
@@ -129,7 +129,7 @@ export default function AdminConfig() {
       <GlassCard className="p-6">
         <div className="flex items-center gap-2 mb-5">
           <DollarSign className="w-5 h-5 text-[#DDA0DD]" />
-          <h2 className="font-medium text-[#0A0A0A]">Fee Structure</h2>
+          <h2 className="font-medium text-emerald-800">Fee Structure</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {[
@@ -138,7 +138,7 @@ export default function AdminConfig() {
             { key: 'investmentFee', label: 'Investment Fee', desc: 'Per investment', suffix: '%' },
           ].map((fee) => (
             <div key={fee.key}>
-              <label className="text-xs text-[#0A0A0A]/50 mb-1 block">{fee.label}</label>
+              <label className="text-xs text-emerald-800/50 mb-1 block">{fee.label}</label>
               <div className="relative">
                 <input
                   type="number"
@@ -147,9 +147,9 @@ export default function AdminConfig() {
                   onChange={(e) => setLocalConfig({ ...localConfig, [fee.key]: Number(e.target.value) })}
                   className="w-full glass-input px-4 py-2.5 pr-8 rounded-xl text-sm"
                 />
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#0A0A0A]/30">{fee.suffix}</span>
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-emerald-800/30">{fee.suffix}</span>
               </div>
-              <p className="text-[10px] text-[#0A0A0A]/30 mt-1">{fee.desc}</p>
+              <p className="text-[10px] text-emerald-800/30 mt-1">{fee.desc}</p>
             </div>
           ))}
         </div>
@@ -159,25 +159,25 @@ export default function AdminConfig() {
       <GlassCard className="p-6">
         <div className="flex items-center gap-2 mb-5">
           <Globe className="w-5 h-5 text-[#F4F7C0]" />
-          <h2 className="font-medium text-[#0A0A0A]">Currency Management</h2>
+          <h2 className="font-medium text-emerald-800">Currency Management</h2>
         </div>
         <div className="space-y-2">
           {config.enabledCurrencies.map((curr) => (
             <div key={curr} className="flex items-center justify-between p-3 rounded-xl bg-white/30">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-[#A8E6CF]/20 flex items-center justify-center text-sm font-bold text-[#0A0A0A]">
+                <div className="w-9 h-9 rounded-lg bg-[#A8E6CF]/20 flex items-center justify-center text-sm font-bold text-emerald-800">
                   {curr.slice(0, 1)}
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-[#0A0A0A]">{curr}</p>
-                  <p className="text-xs text-[#0A0A0A]/40">
+                  <p className="text-sm font-medium text-emerald-800">{curr}</p>
+                  <p className="text-xs text-emerald-800/40">
                     {curr === 'USD' ? 'US Dollar' : curr === 'EUR' ? 'Euro' : curr === 'GBP' ? 'British Pound' : 'Bitcoin'}
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <span className={cn('w-2 h-2 rounded-full', curr !== 'BTC' ? 'bg-[#2ECC71]' : 'bg-[#2ECC71]')} />
-                <span className="text-xs text-[#0A0A0A]/40">Active</span>
+                <span className="text-xs text-emerald-800/40">Active</span>
               </div>
             </div>
           ))}
@@ -188,24 +188,24 @@ export default function AdminConfig() {
       <GlassCard className="p-6">
         <div className="flex items-center gap-2 mb-5">
           <Bell className="w-5 h-5 text-[#FF6B6B]" />
-          <h2 className="font-medium text-[#0A0A0A]">Notifications</h2>
+          <h2 className="font-medium text-emerald-800">Notifications</h2>
         </div>
         <div className="space-y-3">
           <div className="flex items-center justify-between p-3 rounded-xl bg-white/30">
             <div>
-              <p className="text-sm font-medium text-[#0A0A0A]">Broadcast Message</p>
-              <p className="text-xs text-[#0A0A0A]/40">Send to all users</p>
+              <p className="text-sm font-medium text-emerald-800">Broadcast Message</p>
+              <p className="text-xs text-emerald-800/40">Send to all users</p>
             </div>
             <GlassButton variant="primary" size="sm">Send</GlassButton>
           </div>
           <div className="flex items-center justify-between p-3 rounded-xl bg-white/30">
             <div>
-              <p className="text-sm font-medium text-[#0A0A0A]">Push Notifications</p>
-              <p className="text-xs text-[#0A0A0A]/40">Firebase Cloud Messaging</p>
+              <p className="text-sm font-medium text-emerald-800">Push Notifications</p>
+              <p className="text-xs text-emerald-800/40">Firebase Cloud Messaging</p>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#2ECC71]" />
-              <span className="text-xs text-[#0A0A0A]/40">Active</span>
+              <span className="text-xs text-emerald-800/40">Active</span>
             </div>
           </div>
         </div>

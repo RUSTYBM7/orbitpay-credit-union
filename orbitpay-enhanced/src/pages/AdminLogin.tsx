@@ -49,9 +49,9 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F9F4] flex items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 flex items-center justify-center relative overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 gradient-blob-green pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-br from-emerald-100/30 via-teal-100/20 to-cyan-100/30 pointer-events-none" />
       <div className="absolute top-20 left-10 w-64 h-64 orbit-ring opacity-20 animate-[spin-slow_20s_linear_infinite]" />
       <div className="absolute bottom-20 right-20 w-48 h-48 orbit-ring opacity-15 animate-[spin-slow_25s_linear_infinite_reverse]" />
 
@@ -61,39 +61,39 @@ export default function AdminLogin() {
         className="relative z-10 w-full max-w-md px-6"
       >
         <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-2xl bg-[#0A0A0A] flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/25">
             <Shield className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-2xl font-medium text-[#0A0A0A]">Admin Portal</h1>
-          <p className="text-sm text-[#0A0A0A]/50 mt-1">OrbitPay Credit Union Management</p>
+          <h1 className="text-2xl font-medium text-emerald-800">Admin Portal</h1>
+          <p className="text-sm text-emerald-600/50 mt-1">OrbitPay Credit Union Management</p>
         </div>
 
         <GlassSurface className="p-8 rounded-3xl">
           {step === 'credentials' ? (
             <div className="space-y-5">
               <div>
-                <label className="block text-sm text-[#0A0A0A]/60 mb-2">Admin Email</label>
+                <label className="block text-sm text-emerald-800/60 mb-2">Admin Email</label>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full glass-input px-4 py-3.5 rounded-xl text-[#0A0A0A]"
+                  className="w-full glass-input px-4 py-3.5 rounded-xl text-emerald-800"
                 />
               </div>
               <div>
-                <label className="block text-sm text-[#0A0A0A]/60 mb-2">Password</label>
+                <label className="block text-sm text-emerald-800/60 mb-2">Password</label>
                 <div className="relative">
                   <input
                     type={showPassword ? 'text' : 'password'}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter password"
-                    className="w-full glass-input px-4 py-3.5 pr-12 rounded-xl text-[#0A0A0A]"
+                    className="w-full glass-input px-4 py-3.5 pr-12 rounded-xl text-emerald-800"
                     onKeyDown={(e) => e.key === 'Enter' && handleCredentials()}
                   />
                   <button
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#0A0A0A]/30"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-emerald-800/30"
                   >
                     {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                   </button>
@@ -105,7 +105,7 @@ export default function AdminLogin() {
               </GlassButton>
               <button
                 onClick={() => navigate('/')}
-                className="w-full text-center text-sm text-[#0A0A0A]/40 hover:text-[#0A0A0A] transition-colors"
+                className="w-full text-center text-sm text-emerald-800/40 hover:text-emerald-800 transition-colors"
               >
                 Back to user app
               </button>
@@ -113,20 +113,20 @@ export default function AdminLogin() {
           ) : (
             <div className="space-y-5">
               <div className="text-center">
-                <Lock className="w-10 h-10 text-[#0A0A0A]/30 mx-auto mb-3" />
-                <p className="text-sm text-[#0A0A0A]/60">
+                <Lock className="w-10 h-10 text-emerald-800/30 mx-auto mb-3" />
+                <p className="text-sm text-emerald-800/60">
                   Enter the 6-digit code from your authenticator app
                 </p>
               </div>
               <div>
-                <label className="block text-sm text-[#0A0A0A]/60 mb-2">2FA Code</label>
+                <label className="block text-sm text-emerald-800/60 mb-2">2FA Code</label>
                 <input
                   type="text"
                   value={totp}
                   onChange={(e) => setTotp(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   placeholder="000000"
                   maxLength={6}
-                  className="w-full glass-input px-4 py-3.5 rounded-xl text-[#0A0A0A] text-center text-2xl tracking-[0.5em] font-mono"
+                  className="w-full glass-input px-4 py-3.5 rounded-xl text-emerald-800 text-center text-2xl tracking-[0.5em] font-mono"
                   onKeyDown={(e) => e.key === 'Enter' && handle2FA()}
                 />
               </div>
@@ -136,7 +136,7 @@ export default function AdminLogin() {
               </GlassButton>
               <button
                 onClick={() => setStep('credentials')}
-                className="w-full text-center text-sm text-[#0A0A0A]/40 hover:text-[#0A0A0A] transition-colors"
+                className="w-full text-center text-sm text-emerald-800/40 hover:text-emerald-800 transition-colors"
               >
                 Back to credentials
               </button>

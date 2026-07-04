@@ -115,14 +115,14 @@ export default function CryptoScreen() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-medium text-[#0A0A0A]">Crypto</h1>
-          <p className="text-sm text-[#0A0A0A]/50">Manage your digital assets</p>
+          <h1 className="text-2xl font-medium text-emerald-800">Crypto</h1>
+          <p className="text-sm text-emerald-800/50">Manage your digital assets</p>
         </div>
         <div className="flex gap-1 glass-pill p-1">
           <button
             onClick={() => setActiveTab('portfolio')}
             className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-              activeTab === 'portfolio' ? 'bg-[#0A0A0A] text-white' : 'text-[#0A0A0A]/40'
+              activeTab === 'portfolio' ? 'bg-emerald-800 text-white' : 'text-emerald-800/40'
             }`}
           >
             Portfolio
@@ -130,7 +130,7 @@ export default function CryptoScreen() {
           <button
             onClick={() => setActiveTab('prices')}
             className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-              activeTab === 'prices' ? 'bg-[#0A0A0A] text-white' : 'text-[#0A0A0A]/40'
+              activeTab === 'prices' ? 'bg-emerald-800 text-white' : 'text-emerald-800/40'
             }`}
           >
             Prices
@@ -149,8 +149,8 @@ export default function CryptoScreen() {
               <div className="absolute top-[40%] left-[30%] w-32 h-32 bg-[#F4F7C0]/30 rounded-full blur-2xl" />
             </div>
             <div className="relative z-10">
-              <p className="text-sm text-[#0A0A0A]/50 mb-1">Total Portfolio Value</p>
-              <h2 className="text-4xl font-light text-[#0A0A0A] mb-2">
+              <p className="text-sm text-emerald-800/50 mb-1">Total Portfolio Value</p>
+              <h2 className="text-4xl font-light text-emerald-800 mb-2">
                 ${totalPortfolioValue.toLocaleString('en-US', { minimumFractionDigits: 2 })}
               </h2>
               <div className="flex items-center gap-2">
@@ -171,7 +171,7 @@ export default function CryptoScreen() {
                 onClick={() => setSelectedAsset(asset)}
                 className={`flex-shrink-0 px-4 py-3 rounded-2xl border-2 transition-all ${
                   selectedAsset.id === asset.id
-                    ? 'border-[#0A0A0A] bg-[#0A0A0A]/5'
+                    ? 'border-[#0A0A0A] bg-emerald-800/5'
                     : 'border-transparent bg-white/50'
                 }`}
               >
@@ -183,8 +183,8 @@ export default function CryptoScreen() {
                     <span style={{ color: asset.color }}>{asset.icon}</span>
                   </div>
                   <div className="text-left">
-                    <p className="text-sm font-medium text-[#0A0A0A]">{asset.symbol}</p>
-                    <p className="text-xs text-[#0A0A0A]/40">
+                    <p className="text-sm font-medium text-emerald-800">{asset.symbol}</p>
+                    <p className="text-xs text-emerald-800/40">
                       ${(asset.balance * asset.price).toLocaleString()}
                     </p>
                   </div>
@@ -204,8 +204,8 @@ export default function CryptoScreen() {
                   <span style={{ color: selectedAsset.color }}>{selectedAsset.icon}</span>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-[#0A0A0A]">{selectedAsset.name}</p>
-                  <p className="text-xs text-[#0A0A0A]/40">{selectedAsset.symbol}</p>
+                  <p className="text-sm font-medium text-emerald-800">{selectedAsset.name}</p>
+                  <p className="text-xs text-emerald-800/40">{selectedAsset.symbol}</p>
                 </div>
               </div>
               <GlassBadge variant={selectedAsset.change24h >= 0 ? 'green' : 'red'} size="sm">
@@ -213,10 +213,10 @@ export default function CryptoScreen() {
               </GlassBadge>
             </div>
 
-            <p className="text-3xl font-medium text-[#0A0A0A] mb-1">
+            <p className="text-3xl font-medium text-emerald-800 mb-1">
               ${(selectedAsset.balance * selectedAsset.price).toLocaleString('en-US', { minimumFractionDigits: 2 })}
             </p>
-            <p className="text-sm text-[#0A0A0A]/50 mb-4">
+            <p className="text-sm text-emerald-800/50 mb-4">
               {selectedAsset.balance} {selectedAsset.symbol} @ ${selectedAsset.price.toLocaleString()}
             </p>
 
@@ -277,7 +277,7 @@ export default function CryptoScreen() {
               className="flex flex-col items-center gap-1.5 py-4 rounded-2xl"
               onClick={() => handleAction('send')}
             >
-              <Send className="w-5 h-5 text-[#0A0A0A]/60" />
+              <Send className="w-5 h-5 text-emerald-800/60" />
               <span className="text-xs">Send</span>
             </GlassButton>
             <GlassButton
@@ -297,19 +297,19 @@ export default function CryptoScreen() {
             </div>
             <div className="relative z-10 flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-[#DDA0DD]/30 flex items-center justify-center">
-                <CreditCard className="w-6 h-6 text-[#0A0A0A]" />
+                <CreditCard className="w-6 h-6 text-emerald-800" />
               </div>
               <div className="flex-1">
-                <p className="font-medium text-[#0A0A0A]">Crypto Loan</p>
-                <p className="text-xs text-[#0A0A0A]/50">Borrow against your crypto</p>
+                <p className="font-medium text-emerald-800">Crypto Loan</p>
+                <p className="text-xs text-emerald-800/50">Borrow against your crypto</p>
               </div>
-              <ChevronRight className="w-5 h-5 text-[#0A0A0A]/30" />
+              <ChevronRight className="w-5 h-5 text-emerald-800/30" />
             </div>
           </GlassCard>
 
           {/* Recent Crypto Transactions */}
           <div>
-            <h3 className="font-medium text-[#0A0A0A] mb-3">Recent Activity</h3>
+            <h3 className="font-medium text-emerald-800 mb-3">Recent Activity</h3>
             <div className="space-y-2">
               {cryptoTransactions.map((txn) => (
                 <GlassCard key={txn.id} className="px-4 py-3 flex items-center gap-3">
@@ -329,10 +329,10 @@ export default function CryptoScreen() {
                     )}
                   </div>
                   <div className="flex-1">
-                    <p className="text-sm font-medium text-[#0A0A0A] capitalize">
+                    <p className="text-sm font-medium text-emerald-800 capitalize">
                       {txn.type} {txn.asset}
                     </p>
-                    <p className="text-xs text-[#0A0A0A]/40 flex items-center gap-1">
+                    <p className="text-xs text-emerald-800/40 flex items-center gap-1">
                       <Clock className="w-3 h-3" /> {txn.time}
                     </p>
                   </div>
@@ -342,7 +342,7 @@ export default function CryptoScreen() {
                     }`}>
                       {txn.type === 'deposit' || txn.type === 'receive' ? '+' : '-'}{txn.amount} {txn.asset}
                     </p>
-                    <p className="text-xs text-[#0A0A0A]/40">${txn.usdValue.toLocaleString()}</p>
+                    <p className="text-xs text-emerald-800/40">${txn.usdValue.toLocaleString()}</p>
                   </div>
                 </GlassCard>
               ))}
@@ -365,11 +365,11 @@ export default function CryptoScreen() {
                     <span style={{ color: asset.color }}>{asset.icon}</span>
                   </div>
                   <div className="flex-1">
-                    <p className="text-sm font-medium text-[#0A0A0A]">{asset.name}</p>
-                    <p className="text-xs text-[#0A0A0A]/40">{asset.symbol}</p>
+                    <p className="text-sm font-medium text-emerald-800">{asset.name}</p>
+                    <p className="text-xs text-emerald-800/40">{asset.symbol}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-medium text-[#0A0A0A]">
+                    <p className="text-sm font-medium text-emerald-800">
                       ${asset.price.toLocaleString()}
                     </p>
                     <GlassBadge
@@ -404,8 +404,8 @@ export default function CryptoScreen() {
               className="w-full bg-white rounded-t-3xl p-5 max-h-[85vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="w-12 h-1 bg-[#0A0A0A]/20 rounded-full mx-auto mb-4" />
-              <h2 className="text-xl font-bold text-[#0A0A0A] mb-6">
+              <div className="w-12 h-1 bg-emerald-800/20 rounded-full mx-auto mb-4" />
+              <h2 className="text-xl font-bold text-emerald-800 mb-6">
                 {showActionModal === 'deposit' && 'Buy Crypto'}
                 {showActionModal === 'withdraw' && 'Sell Crypto'}
                 {showActionModal === 'send' && 'Send Crypto'}
@@ -420,8 +420,8 @@ export default function CryptoScreen() {
                     onClick={() => setActionTab(action)}
                     className={`flex-1 py-2 px-3 rounded-xl text-xs font-medium transition-all ${
                       actionTab === action
-                        ? 'bg-[#0A0A0A] text-white'
-                        : 'bg-[#F7F9F4] text-[#0A0A0A]/60'
+                        ? 'bg-emerald-800 text-white'
+                        : 'bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 text-emerald-800/60'
                     }`}
                   >
                     {action.charAt(0).toUpperCase() + action.slice(1)}
@@ -431,7 +431,7 @@ export default function CryptoScreen() {
 
               {/* Asset Selection */}
               <div className="mb-4">
-                <p className="text-sm font-medium text-[#0A0A0A] mb-2">Asset</p>
+                <p className="text-sm font-medium text-emerald-800 mb-2">Asset</p>
                 <div className="flex gap-2">
                   {cryptoAssets.map((asset) => (
                     <button
@@ -439,12 +439,12 @@ export default function CryptoScreen() {
                       onClick={() => setSelectedAsset(asset)}
                       className={`flex-1 py-3 px-2 rounded-xl border-2 transition-all flex flex-col items-center ${
                         selectedAsset.id === asset.id
-                          ? 'border-[#0A0A0A] bg-[#0A0A0A]/5'
-                          : 'border-transparent bg-[#F7F9F4]'
+                          ? 'border-[#0A0A0A] bg-emerald-800/5'
+                          : 'border-transparent bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50'
                       }`}
                     >
                       <span className="text-sm">{asset.symbol}</span>
-                      <span className="text-xs text-[#0A0A0A]/40">{asset.balance}</span>
+                      <span className="text-xs text-emerald-800/40">{asset.balance}</span>
                     </button>
                   ))}
                 </div>
@@ -452,24 +452,24 @@ export default function CryptoScreen() {
 
               {/* Amount Input */}
               <div className="mb-4">
-                <p className="text-sm font-medium text-[#0A0A0A] mb-2">
+                <p className="text-sm font-medium text-emerald-800 mb-2">
                   {showActionModal === 'send' || showActionModal === 'receive' ? 'Amount' : 'Amount in USD'}
                 </p>
-                <div className="flex items-center gap-2 p-4 bg-[#F7F9F4] rounded-xl">
-                  <DollarSign className="w-5 h-5 text-[#0A0A0A]/40" />
+                <div className="flex items-center gap-2 p-4 bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 rounded-xl">
+                  <DollarSign className="w-5 h-5 text-emerald-800/40" />
                   <input
                     type="number"
                     value={transferAmount}
                     onChange={(e) => setTransferAmount(e.target.value)}
                     placeholder="0.00"
-                    className="flex-1 bg-transparent outline-none text-lg text-[#0A0A0A]"
+                    className="flex-1 bg-transparent outline-none text-lg text-emerald-800"
                   />
-                  <span className="text-sm text-[#0A0A0A]/40">
+                  <span className="text-sm text-emerald-800/40">
                     {showActionModal === 'send' || showActionModal === 'receive' ? selectedAsset.symbol : 'USD'}
                   </span>
                 </div>
                 {transferAmount && (
-                  <p className="text-xs text-[#0A0A0A]/40 mt-1">
+                  <p className="text-xs text-emerald-800/40 mt-1">
                     ≈ {selectedAsset.symbol} {(Number(transferAmount) / selectedAsset.price).toFixed(6)}
                   </p>
                 )}
@@ -478,16 +478,16 @@ export default function CryptoScreen() {
               {/* Recipient Address (for Send) */}
               {showActionModal === 'send' && (
                 <div className="mb-4">
-                  <p className="text-sm font-medium text-[#0A0A0A] mb-2">Recipient Address</p>
-                  <div className="flex items-center gap-2 p-4 bg-[#F7F9F4] rounded-xl">
+                  <p className="text-sm font-medium text-emerald-800 mb-2">Recipient Address</p>
+                  <div className="flex items-center gap-2 p-4 bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 rounded-xl">
                     <input
                       type="text"
                       value={recipientAddress}
                       onChange={(e) => setRecipientAddress(e.target.value)}
                       placeholder="Enter wallet address"
-                      className="flex-1 bg-transparent outline-none text-sm text-[#0A0A0A]"
+                      className="flex-1 bg-transparent outline-none text-sm text-emerald-800"
                     />
-                    <QrCode className="w-5 h-5 text-[#0A0A0A]/40 cursor-pointer" />
+                    <QrCode className="w-5 h-5 text-emerald-800/40 cursor-pointer" />
                   </div>
                 </div>
               )}
@@ -495,10 +495,10 @@ export default function CryptoScreen() {
               {/* Receive Address (for Receive) */}
               {showActionModal === 'receive' && (
                 <div className="mb-4">
-                  <p className="text-sm font-medium text-[#0A0A0A] mb-2">Your {selectedAsset.symbol} Address</p>
-                  <div className="p-4 bg-[#F7F9F4] rounded-xl">
+                  <p className="text-sm font-medium text-emerald-800 mb-2">Your {selectedAsset.symbol} Address</p>
+                  <div className="p-4 bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 rounded-xl">
                     <div className="flex items-center justify-between mb-2">
-                      <p className="text-xs text-[#0A0A0A]/40 truncate flex-1 mr-2">
+                      <p className="text-xs text-emerald-800/40 truncate flex-1 mr-2">
                         {selectedAsset.address}
                       </p>
                       <button
@@ -520,15 +520,15 @@ export default function CryptoScreen() {
                       onClick={() => setShowQrCode(!showQrCode)}
                       className="w-full mt-2 p-3 bg-white rounded-xl flex items-center justify-center gap-2"
                     >
-                      <QrCode className="w-5 h-5 text-[#0A0A0A]/60" />
-                      <span className="text-sm text-[#0A0A0A]">
+                      <QrCode className="w-5 h-5 text-emerald-800/60" />
+                      <span className="text-sm text-emerald-800">
                         {showQrCode ? 'Hide QR Code' : 'Show QR Code'}
                       </span>
                     </button>
                     {showQrCode && (
                       <div className="mt-3 p-4 bg-white rounded-xl flex justify-center">
-                        <div className="w-32 h-32 bg-[#F7F9F4] rounded-xl flex items-center justify-center">
-                          <QrCode className="w-24 h-24 text-[#0A0A0A]/20" />
+                        <div className="w-32 h-32 bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 rounded-xl flex items-center justify-center">
+                          <QrCode className="w-24 h-24 text-emerald-800/20" />
                         </div>
                       </div>
                     )}
@@ -540,10 +540,10 @@ export default function CryptoScreen() {
               <GlassCard className="p-4 mb-6">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-[#0A0A0A]/40" />
-                    <span className="text-sm text-[#0A0A0A]">Network Fee</span>
+                    <Zap className="w-4 h-4 text-emerald-800/40" />
+                    <span className="text-sm text-emerald-800">Network Fee</span>
                   </div>
-                  <span className="text-sm font-medium text-[#0A0A0A]">
+                  <span className="text-sm font-medium text-emerald-800">
                     ~$2.50
                   </span>
                 </div>

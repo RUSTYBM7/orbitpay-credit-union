@@ -35,9 +35,9 @@ export default function UserApp() {
   const isDetailPage = location.pathname.includes('/transaction/');
 
   return (
-    <div className="min-h-screen bg-[#F7F9F4] relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 relative overflow-hidden">
       {/* Background gradient */}
-      <div className="fixed inset-0 gradient-blob-green pointer-events-none" />
+      <div className="fixed inset-0 bg-gradient-to-br from-emerald-100/30 via-teal-100/20 to-cyan-100/30 pointer-events-none" />
       
       {/* Content */}
       <div className="relative z-10 max-w-lg mx-auto pb-24">
@@ -76,8 +76,8 @@ export default function UserApp() {
                     className={cn(
                       'flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-all duration-200',
                       isActive
-                        ? 'bg-[#0A0A0A] text-white'
-                        : 'text-[#0A0A0A]/40 hover:text-[#0A0A0A]/70'
+                        ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg shadow-emerald-500/25'
+                        : 'text-emerald-700/40 hover:text-emerald-700/70'
                     )}
                   >
                     <item.icon className="w-5 h-5" />
